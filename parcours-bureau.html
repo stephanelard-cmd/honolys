@@ -213,7 +213,9 @@ body { font-family: var(--font); color: #fff; -webkit-font-smoothing: antialiase
 #s24 .bx-step b, #s24 .bx-tabs span, #s24 .bx-menu .mi, #s24 .bx-tr > *, #s24 .bx-role b, #s24 .bx-role small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #s24 .bx-tabs { min-width: 0; overflow: hidden; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* « Réduire les animations » (réglage Windows ou macOS) : le scénario se déroule quand même,
+   mais sans déplacement : les éléments apparaissent en fondu et le curseur passe d’un point à l’autre. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: opacity !important; transition-duration: .3s !important; transition-delay: 0s !important; } }
   </style>
 </head>
 <body>
@@ -363,7 +365,6 @@ body { font-family: var(--font); color: #fff; -webkit-font-smoothing: antialiase
   <script>
 (() => {
   'use strict';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const timers = new Map();
   const later = (slide, fn, ms) => { const id = window.setTimeout(fn, ms); if (!timers.has(slide)) timers.set(slide, []); timers.get(slide).push({ t: 'timeout', id }); return id; };
   const every = (slide, fn, ms) => { const id = window.setInterval(fn, ms); if (!timers.has(slide)) timers.set(slide, []); timers.get(slide).push({ t: 'interval', id }); return id; };
@@ -471,7 +472,7 @@ body { font-family: var(--font); color: #fff; -webkit-font-smoothing: antialiase
         }, 26600);
         later(slide, () => toast('regle', false), 29600);
       };
-      if (reduced) { reset(); card.classList.add('in'); showP(1); return; }
+      // Pas d’arrêt sur image quand « réduire les animations » est actif : la feuille de style retire les déplacements.
       later(slide, cycle, 1300);
       every(slide, cycle, 31000);
     },
