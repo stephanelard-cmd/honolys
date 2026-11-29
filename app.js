@@ -995,3 +995,21 @@
   }
 })();
 
+/* Application de bureau : mise en pause de l’animation (iframe de même origine) */
+(() => {
+  'use strict';
+  const button = document.getElementById('desk-pause');
+  const frame = document.querySelector('.desk-frame iframe');
+  if (!button || !frame) return;
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Reprendre l’animation' : 'Mettre l’animation en pause';
+    try { frame.contentWindow.postMessage({ type: 'honolys-desk', paused }, window.location.origin); } catch (error) { /* iframe pas encore chargée */ }
+  });
+  frame.addEventListener('load', () => {
+    if (button.getAttribute('aria-pressed') === 'true') {
+      try { frame.contentWindow.postMessage({ type: 'honolys-desk', paused: true }, window.location.origin); } catch (error) { /* rien */ }
+    }
+  });
+})();
