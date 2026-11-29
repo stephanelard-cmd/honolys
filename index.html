@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261129-bureau">
   <link rel="stylesheet" href="security.css?v=20261018-security-reference">
-  <script src="app.js?v=20261129-film-lent" defer></script>
+  <script src="app.js?v=20261129-film-v9" defer></script>
   <script src="security.js?v=20261018-security-reference" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","email":"contact@honolys.fr","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"@id":"https://honolys.fr/#organization"},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"}}]}</script>
 </head>
@@ -107,7 +107,7 @@
           <div class="hero-actions" id="hero-actions">
             <button class="btn btn-teal btn-lg" type="button" data-contact="presentation">Demander une présentation</button>
             <button class="film-chip" type="button" data-play-film>
-              <span class="film-chip-thumb" aria-hidden="true"><img src="assets/video-poster-640.webp?v=8" alt="" width="96" height="54"><span class="film-chip-disc"><svg class="icon"><use href="#i-play"/></svg></span></span>
+              <span class="film-chip-thumb" aria-hidden="true"><img src="assets/video-poster-640.webp?v=10" alt="" width="96" height="54"><span class="film-chip-disc"><svg class="icon"><use href="#i-play"/></svg></span></span>
               <span class="film-chip-text"><b>Voir le film</b><span>2&nbsp;minutes, avec le son</span></span>
             </button>
           </div>
@@ -199,12 +199,12 @@
         </div>
         <div class="film-layout">
           <div class="player" id="player">
-            <video id="film-video" controls playsinline preload="none" poster="assets/video-poster-1280.webp?v=8" width="1920" height="1080" aria-label="Film de présentation HONOLYS, 2 minutes">
-              <source src="assets/honolys-presentation-v8.mp4" type="video/mp4">
-              <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/honolys-presentation-v8.mp4">Ouvrir le film HONOLYS (MP4, 6&nbsp;Mo)</a>.</p>
+            <video id="film-video" controls playsinline preload="none" poster="assets/video-poster-1280.webp?v=10" width="1920" height="1080" aria-label="Film de présentation HONOLYS, 2 minutes">
+              <source src="assets/honolys-presentation-v10.mp4" type="video/mp4">
+              <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/honolys-presentation-v10.mp4">Ouvrir le film HONOLYS (MP4, 11&nbsp;Mo)</a>.</p>
             </video>
             <button class="player-cover" type="button" data-play-film>
-              <img src="assets/video-poster-1280.webp?v=8" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/video-poster-1280.webp?v=10" alt="" width="1280" height="720" loading="lazy" decoding="async">
               <span class="player-disc" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
               <span class="player-label"><b>Lire le film</b><span>2&nbsp;minutes, avec le son</span></span>
             </button>
@@ -214,15 +214,15 @@
             <h3 class="chapters-title" id="chapters-title">Chapitres</h3>
             <ol class="chapter-list" aria-labelledby="chapters-title">
               <li><button type="button" data-seek="0"><time>0:00</time><span>Trop d’outils</span></button></li>
-              <li><button type="button" data-seek="4"><time>0:04</time><span>Le cockpit du cabinet</span></button></li>
-              <li><button type="button" data-seek="8"><time>0:08</time><span>Un favori, une plage, une date</span></button></li>
-              <li><button type="button" data-seek="16"><time>0:16</time><span>Le lot en un seul bouton</span></button></li>
-              <li><button type="button" data-seek="24"><time>0:24</time><span>Le patient paraphe et signe</span></button></li>
-              <li><button type="button" data-seek="32"><time>0:32</time><span>Le règlement à la sortie</span></button></li>
-              <li><button type="button" data-seek="42"><time>0:42</time><span>Les reversions</span></button></li>
-              <li><button type="button" data-seek="48"><time>0:48</time><span>Les engagements OPTAM-ACO</span></button></li>
-              <li><button type="button" data-seek="54"><time>0:54</time><span>Les données de santé</span></button></li>
-              <li><button type="button" data-seek="58"><time>0:58</time><span>Le cockpit unique de votre cabinet</span></button></li>
+              <li><button type="button" data-seek="8"><time>0:08</time><span>Le cockpit du cabinet</span></button></li>
+              <li><button type="button" data-seek="16"><time>0:16</time><span>Un favori, une plage, une date</span></button></li>
+              <li><button type="button" data-seek="32"><time>0:32</time><span>Le lot en un seul bouton</span></button></li>
+              <li><button type="button" data-seek="48"><time>0:48</time><span>Le patient paraphe et signe</span></button></li>
+              <li><button type="button" data-seek="64"><time>1:04</time><span>Le règlement à la sortie</span></button></li>
+              <li><button type="button" data-seek="84"><time>1:24</time><span>Les reversions</span></button></li>
+              <li><button type="button" data-seek="96"><time>1:36</time><span>Les engagements OPTAM-ACO</span></button></li>
+              <li><button type="button" data-seek="108"><time>1:48</time><span>Les données de santé</span></button></li>
+              <li><button type="button" data-seek="116"><time>1:56</time><span>Le cockpit unique de votre cabinet</span></button></li>
             </ol>
             <details class="transcript">
               <summary>Lire les textes affichés dans le film</summary>
