@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261129-bureau">
   <link rel="stylesheet" href="security.css?v=20261018-security-reference">
-  <script src="app.js?v=20261129-bureau" defer></script>
+  <script src="app.js?v=20261129-film-lent" defer></script>
   <script src="security.js?v=20261018-security-reference" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","email":"contact@honolys.fr","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"@id":"https://honolys.fr/#organization"},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"}}]}</script>
 </head>
@@ -108,7 +108,7 @@
             <button class="btn btn-teal btn-lg" type="button" data-contact="presentation">Demander une présentation</button>
             <button class="film-chip" type="button" data-play-film>
               <span class="film-chip-thumb" aria-hidden="true"><img src="assets/video-poster-640.webp?v=8" alt="" width="96" height="54"><span class="film-chip-disc"><svg class="icon"><use href="#i-play"/></svg></span></span>
-              <span class="film-chip-text"><b>Voir le film</b><span>1&nbsp;minute, avec le son</span></span>
+              <span class="film-chip-text"><b>Voir le film</b><span>2&nbsp;minutes, avec le son</span></span>
             </button>
           </div>
           <nav class="hero-shortcuts" aria-label="Découvrir HONOLYS">
@@ -194,19 +194,19 @@
     <section class="section film on-dark" id="film" aria-labelledby="film-title">
       <div class="wrap">
         <div class="film-head">
-          <h2 id="film-title">HONOLYS en une minute.</h2>
+          <h2 id="film-title">HONOLYS en deux minutes.</h2>
           <p>Le film suit un dossier, du favori choisi en consultation au règlement des honoraires. La bande son est musicale, sans voix off. Interfaces illustratives, données fictives.</p>
         </div>
         <div class="film-layout">
           <div class="player" id="player">
-            <video id="film-video" controls playsinline preload="none" poster="assets/video-poster-1280.webp?v=8" width="1920" height="1080" aria-label="Film de présentation HONOLYS, 1 minute">
+            <video id="film-video" controls playsinline preload="none" poster="assets/video-poster-1280.webp?v=8" width="1920" height="1080" aria-label="Film de présentation HONOLYS, 2 minutes">
               <source src="assets/honolys-presentation-v8.mp4" type="video/mp4">
               <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/honolys-presentation-v8.mp4">Ouvrir le film HONOLYS (MP4, 6&nbsp;Mo)</a>.</p>
             </video>
             <button class="player-cover" type="button" data-play-film>
               <img src="assets/video-poster-1280.webp?v=8" alt="" width="1280" height="720" loading="lazy" decoding="async">
               <span class="player-disc" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-              <span class="player-label"><b>Lire le film</b><span>1:00, avec le son</span></span>
+              <span class="player-label"><b>Lire le film</b><span>2&nbsp;minutes, avec le son</span></span>
             </button>
             <p class="player-status" id="player-status" role="status"></p>
           </div>
