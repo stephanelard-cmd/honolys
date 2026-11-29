@@ -106,13 +106,6 @@
   const chapterButtons = $$('.chapter-list [data-seek]');
   const chapterStarts = chapterButtons.map((button) => Number(button.dataset.seek));
 
-  // Film lu à mi-vitesse (demande du 29/11/2026) : 1 minute d’images, 2 minutes de lecture, hauteur du son conservée
-  const FILM_RATE = 0.5;
-  if (video) {
-    video.defaultPlaybackRate = FILM_RATE;
-    video.playbackRate = FILM_RATE;
-    if ('preservesPitch' in video) video.preservesPitch = true;
-  }
   const setPlayerStatus = (html) => { if (playerStatus) playerStatus.innerHTML = html; };
   const markChapter = () => {
     if (!video || !player.classList.contains('is-started')) return;
@@ -131,7 +124,6 @@
       if (video.readyState >= 1) video.currentTime = at;
       else video.addEventListener('loadedmetadata', () => { video.currentTime = at; markChapter(); }, { once: true });
     }
-    if (video.currentTime === 0 || video.ended) video.playbackRate = FILM_RATE;
     const attempt = video.play();
     if (attempt && typeof attempt.catch === 'function') {
       attempt.catch(() => setPlayerStatus('La lecture n’a pas démarré. Utilisez le bouton de lecture du lecteur.'));
