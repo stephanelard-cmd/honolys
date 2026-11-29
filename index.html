@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261128-modules">
+  <link rel="stylesheet" href="styles.css?v=20261129-bureau">
   <link rel="stylesheet" href="security.css?v=20261018-security-reference">
-  <script src="app.js?v=20261128-modules" defer></script>
+  <script src="app.js?v=20261129-bureau" defer></script>
   <script src="security.js?v=20261018-security-reference" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","email":"contact@honolys.fr","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"@id":"https://honolys.fr/#organization"},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"}}]}</script>
 </head>
@@ -475,6 +475,27 @@
       </div>
     </section>
 
+    <!-- APPLICATION DE BUREAU : DU PLANNING AU DOSSIER RÉGLÉ (animation illustrative) -->
+    <section class="section desk-flow on-dark" id="application-bureau" aria-labelledby="desk-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="desk-title">Du planning de la semaine au dossier réglé.</h2>
+          <p>Le praticien programme depuis son planning opératoire, le secrétariat suit chaque lot et relance, le patient signe puis règle à la sortie. Un seul dossier, sans ressaisie.</p>
+        </div>
+      </div>
+      <div class="desk-frame">
+        <iframe src="parcours-bureau.html?v=20261129-bureau" title="Animation, données fictives : de la programmation sur le planning opératoire à la signature et au règlement par le patient" loading="lazy" width="1920" height="750"></iframe>
+      </div>
+      <div class="wrap">
+        <ol class="desk-steps">
+          <li><b>Le praticien programme</b>Sur une plage du bloc de son planning de la semaine, il choisit le patient, l’intervention favorite et l’heure&nbsp;: le lot de documents part en un clic.</li>
+          <li><b>Le secrétariat suit et relance</b>Pour un ou plusieurs praticiens, il voit l’état de chaque lot, reçoit l’alerte à J-4 et relance le patient par e-mail.</li>
+          <li><b>Le patient signe, puis règle</b>Il paraphe et signe depuis son espace, puis règle à la sortie par lien SMS. Le praticien et le secrétariat sont prévenus.</li>
+        </ol>
+        <p class="desk-note"><span>Animation illustrative, données fictives.</span><button class="desk-pause" type="button" id="desk-pause" aria-pressed="false" aria-controls="application-bureau">Mettre l’animation en pause</button><a href="parcours-bureau.html" target="_blank" rel="noopener">Voir l’animation en grand<span class="visually-hidden">, nouvel onglet</span></a></p>
+      </div>
+    </section>
+
     <!-- MODULES -->
     <section class="section modules" id="modules" aria-labelledby="modules-title">
       <div class="wrap">
@@ -497,7 +518,7 @@
             <span class="mod-layers" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
           </button>
           <button class="mod-card" role="tab" id="tab-dossier" aria-controls="module-dossier" aria-selected="false" aria-labelledby="mod-3-kicker mod-3-name" aria-describedby="mod-3-pitch" tabindex="-1" type="button">
-            <span class="mod-top"><span class="mod-num" aria-hidden="true">3</span><span class="mod-kicker" id="mod-3-kicker">Module 3</span><span class="mod-tag">En préparation</span></span>
+            <span class="mod-top"><span class="mod-num" aria-hidden="true">3</span><span class="mod-kicker" id="mod-3-kicker">Module 3</span></span>
             <span class="mod-name" id="mod-3-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Dossiers</span>
             <span class="mod-pitch" id="mod-3-pitch">Programmation, plus le dossier médical&nbsp;: consultation, dictée, résultats et comptes rendus.</span>
             <span class="mod-layers" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>
@@ -916,12 +937,12 @@
         </div>
         <div class="apps">
           <div class="apps-copy">
-            <h3>Deux applications mobiles en préparation</h3>
+            <h3>Deux applications mobiles</h3>
             <p><b>HONOLYS Pro</b> pour le cabinet et <b>HONOLYS Patient</b> pour vos patients viendront compléter la plateforme web. Elles ne sont pas encore disponibles.</p>
           </div>
-          <div class="apps-phones" role="img" aria-label="Illustrations d’un téléphone Android et d’un iPhone. HONOLYS Pro et HONOLYS Patient sont toutes deux prévues sur Android et iOS et sont en préparation.">
-            <span class="mini-phone mini-phone-android"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Pro</b><em>En préparation</em></span>
-            <span class="mini-phone mini-phone-iphone"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Patient</b><em>En préparation</em></span>
+          <div class="apps-phones" role="img" aria-label="Illustrations d’un téléphone Android et d’un iPhone. HONOLYS Pro et HONOLYS Patient sont toutes deux prévues sur Android et iOS.">
+            <span class="mini-phone mini-phone-android"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Pro</b></span>
+            <span class="mini-phone mini-phone-iphone"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Patient</b></span>
           </div>
         </div>
       </div>
