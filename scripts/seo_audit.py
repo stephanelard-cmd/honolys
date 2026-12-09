@@ -24,11 +24,14 @@ class Page(HTMLParser):
         self.robots = ""
         self.canonicals = []
         self.scripts = []
+        self.links = []
         self.in_json = False
         self.json_buffer = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
         if tag == "h1":
             self.h1 += 1
         if tag == "title":
@@ -105,6 +108,14 @@ def audit():
 
         page = Page()
         page.feed(pagefile.read_text(encoding="utf-8"))
+        if relpath == "index.html":
+            if "https://app.honolys.fr/abonnement" in page.links:
+                errors.append("L’accueil pointe vers l’ancienne route d’abonnement (404)")
+            if "tarifs.html" not in page.links or f"{ORIGIN}/tarifs.html" not in {
+                entry.findtext("s:loc", namespaces=NS) for entry in root.findall("s:url", NS)
+            }:
+                errors.append("Page publique des tarifs non reliée à l’accueil ou absente du sitemap")
+
         if not page.title.strip():
             errors.append(f"Titre absent : {relpath}")
         if not page.description or not 30 <= len(page.description) <= 180:
