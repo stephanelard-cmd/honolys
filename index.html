@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261129-bureau">
   <link rel="stylesheet" href="security.css?v=20261018-security-reference">
-  <script src="app.js?v=20261129-film-v9" defer></script>
+  <script src="app.js?v=20261216-contact-2" defer></script>
   <script src="security.js?v=20261018-security-reference" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","email":"contact@honolys.fr","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"@id":"https://honolys.fr/#organization"},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"}}]}</script>
 </head>
@@ -86,7 +86,7 @@
         <a class="header-login" href="https://app.honolys.fr" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Connexion<span class="visually-hidden"> à l’application HONOLYS, nouvel onglet</span>
         </a>
-        <button class="btn btn-teal btn-sm header-cta" type="button" data-contact="presentation">Demander une présentation</button>
+        <a class="btn btn-teal btn-sm header-cta" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
         <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-dialog">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Ouvrir le menu</span>
         </button>
@@ -105,7 +105,7 @@
           <h1 class="hero-title" id="hero-title"><span class="ht-strong">Gestion des honoraires.</span> <span class="ht-light">Pour le secteur 2.</span></h1>
           <p class="hero-lead">Le logiciel HONOLYS est conçu pour réunir les devis d’honoraires, les paiements, le suivi des engagements OPTAM et OPTAM-ACO et la programmation des interventions dans un même environnement. Projet en développement : les fonctions et leurs conditions de disponibilité sont précisées avant toute utilisation.</p>
           <div class="hero-actions" id="hero-actions">
-            <button class="btn btn-teal btn-lg" type="button" data-contact="presentation">Demander une présentation</button>
+            <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
             <button class="film-chip" type="button" data-play-film>
               <span class="film-chip-thumb" aria-hidden="true"><img src="assets/video-poster-640.webp?v=10" alt="" width="96" height="54"><span class="film-chip-disc"><svg class="icon"><use href="#i-play"/></svg></span></span>
               <span class="film-chip-text"><b>Voir le film</b><span>2&nbsp;minutes, avec le son</span></span>
@@ -901,7 +901,7 @@
           </table>
           <p class="compare-legend"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Inclus</span><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>En préparation</span><span><b aria-hidden="true">–</b>Non inclus</span></p>
           <div class="compare-cta">
-            <button class="btn btn-navy" type="button" data-contact="presentation">Demander une présentation</button>
+            <a class="btn btn-navy" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
             <a class="btn btn-outline" href="tarifs.html">Tarifs et modules du secteur 2</a>
             <a class="btn btn-outline" href="contact.html">Contacter l’équipe HONOLYS</a>
           </div>
@@ -1022,7 +1022,7 @@
         <div class="faq-head">
           <h2 id="faq-title">Vos questions.</h2>
           <p>Le projet évolue avec les usages du cabinet. Une question qui n’est pas ici&nbsp;?</p>
-          <button class="btn btn-outline" type="button" data-contact="question">Poser une question</button>
+          <a class="btn btn-outline" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog">Poser une question</a>
           <p><a href="faq.html">FAQ HONOLYS : honoraires, OPTAM-ACO, devis et programmation →</a></p>
         </div>
         <div class="faq-list">
@@ -1089,8 +1089,8 @@
         <h2 id="final-title">Plus de temps pour l’essentiel.</h2>
         <p>Parlons de votre cabinet&nbsp;: vos interventions, vos honoraires, vos engagements.</p>
         <div class="final-actions">
-          <button class="btn btn-teal btn-lg" type="button" data-contact="presentation">Demander une présentation</button>
-          <button class="btn btn-ghost btn-lg" type="button" data-contact="question"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire</button>
+          <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+          <a class="btn btn-ghost btn-lg" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire</a>
           <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
         </div>
         <p class="final-mail">Ou directement&nbsp;: <a href="mailto:contact@honolys.fr">contact@honolys.fr</a> <button class="copy-btn" type="button" data-copy="contact@honolys.fr"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier l’adresse</span></button></p>
@@ -1127,7 +1127,7 @@
   </footer>
 
   <div class="mobile-cta" id="mobile-cta" hidden>
-    <button class="btn btn-teal" type="button" data-contact="presentation">Demander une présentation</button>
+    <a class="btn btn-teal" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
     <button class="mobile-cta-film" type="button" data-play-film><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Le film</span></button>
   </div>
 
@@ -1151,7 +1151,7 @@
       </ul>
     </nav>
     <div class="menu-actions">
-      <button class="btn btn-teal btn-lg" type="button" data-contact="presentation">Demander une présentation</button>
+      <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
       <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
     </div>
   </dialog>
@@ -1195,7 +1195,8 @@
       </div>
       <div class="field">
         <label for="f-message" data-message-label>Votre message <span class="opt">(facultatif)</span></label>
-        <textarea id="f-message" name="message" rows="4" maxlength="3000" aria-describedby="f-message-error"></textarea>
+        <p class="opt" id="f-message-hint">Décrivez les besoins de votre cabinet sans indiquer de nom de patient ni de donnée médicale.</p>
+        <textarea id="f-message" name="message" rows="4" maxlength="3000" aria-describedby="f-message-hint f-message-error"></textarea>
         <p class="field-error" id="f-message-error" hidden>Écrivez votre question avant d’envoyer votre demande.</p>
       </div>
       <div class="hp-field" aria-hidden="true" hidden>
