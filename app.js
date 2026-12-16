@@ -723,7 +723,7 @@
   const openDialog = (dialog, from) => {
     if (!dialog || dialog.open) return;
     dialogs.forEach((other) => { if (other.open) other.close(); });
-    opener = from || document.activeElement;
+    opener = menuToggle && menuDialog && menuDialog.contains(from) ? menuToggle : (from || document.activeElement);
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
     body.classList.add('is-locked');
@@ -741,6 +741,8 @@
     dialog.addEventListener('close', () => {
       if (!anyOpen()) body.classList.remove('is-locked');
       if (dialog === menuDialog && menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+      // A menu close event can arrive after the contact dialog has opened.
+      if (anyOpen()) return;
       if (pendingTarget) {
         const target = pendingTarget;
         pendingTarget = null;
@@ -805,11 +807,12 @@
     $$('[data-contact]').forEach((button) => button.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       if (typeof contactDialog.showModal !== 'function') return;
-      event.preventDefault();
       setIntent(button.dataset.contact);
       resetStatus();
       openDialog(contactDialog, button);
-      window.setTimeout(() => name.focus(), 30);
+      if (!contactDialog.open) return;
+      event.preventDefault();
+      window.setTimeout(() => { if (contactDialog.open) name.focus(); }, 30);
     }));
     $$('input[name="intent"]', form).forEach((radio) => radio.addEventListener('change', () => setIntent(radio.value)));
     name.addEventListener('input', () => { if (name.value.trim()) showError(name, 'f-name-error', false); });
