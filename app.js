@@ -802,7 +802,10 @@
       field.setAttribute('aria-invalid', show ? 'true' : 'false');
       $(`#${errorId}`).hidden = !show;
     };
-    $$('[data-contact]').forEach((button) => button.addEventListener('click', () => {
+    $$('[data-contact]').forEach((button) => button.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+      if (typeof contactDialog.showModal !== 'function') return;
+      event.preventDefault();
       setIntent(button.dataset.contact);
       resetStatus();
       openDialog(contactDialog, button);
