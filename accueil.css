@@ -1,0 +1,134 @@
+/* HONOLYS. Page d'accueil. © HONOLYS, tous droits réservés. */
+
+/* ---------- Le fil ---------- */
+.accueil {
+  position: relative; overflow: hidden; overflow: clip; isolation: isolate;
+  padding: clamp(40px, 5.4vw, 76px) 0 26px;
+  background: var(--fond-fil);
+}
+.accueil-texte { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+.accueil-public { margin-bottom: 18px; font-size: 16px; font-weight: 650; color: var(--teal-light); }
+.accueil h1 { font-size: clamp(40px, 5.5vw, 78px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+.accueil-promesse { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; color: #cfdde6; }
+.accueil-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 26px; }
+.lien-clair { display: inline-flex; align-items: center; min-height: 48px; color: #ffffff; font-weight: 700; text-underline-offset: 6px; }
+.lien-clair:hover { color: var(--teal-light); }
+
+.fil { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(1320px, 100%); margin: clamp(8px, 1.6vw, 22px) auto 0; }
+.fil-etape { position: relative; display: block; color: #ffffff; text-decoration: none; text-align: center; }
+.fil-etape svg { width: 100%; height: auto; overflow: visible; }
+.fil-etape path { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.fil-etape > span { position: relative; display: block; margin-top: -4px; padding: 0 4px 6px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.fil-etape[href]:hover path { stroke: #c9f3f4; }
+.fil-etape[href]:hover > span { color: var(--teal-light); }
+.fil-etape[href]:focus-visible { outline-offset: -4px; border-radius: 16px; }
+.fil-fin i { position: absolute; left: 45.8%; top: 0; width: 34%; aspect-ratio: 1; margin-top: 56.5%; display: grid; place-items: center; padding: 6%; border-radius: 26%; background: #ffffff; }
+.fil-fin i img { width: 100%; height: 100%; object-fit: contain; }
+.fil-fin > span { padding-left: 25%; }
+
+.fil-trait, .fil-amorce { stroke-dasharray: 1 2; animation: tracer 1s linear both; }
+.fil-amorce { animation-duration: .35s; }
+.fil-etape:nth-child(1) .fil-trait { animation-delay: .3s; animation-duration: .8s; }
+.fil-etape:nth-child(2) .fil-trait { animation-delay: 1.1s; animation-duration: .55s; }
+.fil-etape:nth-child(3) .fil-trait { animation-delay: 1.65s; animation-duration: .7s; }
+.fil-etape:nth-child(4) .fil-trait { animation-delay: 2.35s; animation-duration: .6s; }
+.fil-etape:nth-child(5) .fil-trait { animation-delay: 2.95s; animation-duration: .75s; }
+.fil-etape:nth-child(6) .fil-trait { animation-delay: 3.7s; animation-duration: .3s; }
+.fil-fin i { animation: poser .45s var(--ease-out) 3.95s both; }
+
+.accueil-etat { margin-top: clamp(14px, 2vw, 26px); font-size: 15px; color: #b7cad6; }
+.accueil-etat a { color: #ffffff; font-weight: 700; }
+
+/* ---------- Le film ---------- */
+.lien-film { gap: 10px; }
+.lien-film .icon { width: 20px; height: 20px; color: var(--teal); }
+.film { padding: clamp(36px, 3.6vw, 60px) 0 clamp(52px, 6vw, 92px); background: linear-gradient(180deg, rgba(7, 31, 52, 0) 0%, #071f34 58%), linear-gradient(90deg, #0b3554, #0e4563 60%, #0b3554); }
+.film h2 { font-size: clamp(32px, 3.8vw, 50px); }
+.film .tete p { color: #cfdde6; }
+.lecteur { position: relative; width: min(100%, max(720px, (100vh - 262px) * 16 / 9)); width: min(100%, max(720px, (100svh - 262px) * 16 / 9)); margin: clamp(24px, 2.6vw, 38px) auto 0; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #04121f; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -40px rgba(0, 0, 0, .7); }
+.lecteur video { width: 100%; height: 100%; object-fit: contain; background: #04121f; }
+.lecteur-affiche { display: none; }
+.js .lecteur-affiche { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: #04121f; color: #ffffff; cursor: pointer; }
+.js .lecteur.lance .lecteur-affiche { display: none; }
+.lecteur-affiche img { width: 100%; height: 100%; object-fit: cover; }
+.lecteur-affiche:focus-visible { outline-offset: -6px; border-radius: 28px; }
+.lecteur-bouton { position: absolute; left: 50%; bottom: 7.5%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px 12px 14px; border-radius: 999px; background: var(--teal); color: var(--deep); font-size: 16px; font-weight: 600; line-height: 1.3; text-align: left; white-space: nowrap; transition: background .2s; }
+.lecteur-bouton b { display: block; font-size: 18px; font-weight: 800; }
+.lecteur-bouton .icon { width: 44px; height: 44px; padding: 11px 9px 11px 13px; border-radius: 50%; background: var(--deep); color: #ffffff; }
+.lecteur-affiche:hover .lecteur-bouton { background: var(--teal-light); }
+.lecteur-etat { position: absolute; left: 20px; right: 20px; bottom: 70px; padding: 12px 16px; border-radius: 12px; background: rgba(4, 18, 31, .92); font-size: 16px; }
+.lecteur-etat:empty { display: none; }
+.film-resume { margin-top: 18px; }
+.film-resume summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #ffffff; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; list-style: none; }
+.film-resume summary::-webkit-details-marker { display: none; }
+.film-resume p { max-width: 48em; margin-top: 8px; font-size: 17px; line-height: 1.65; color: #cfdde6; }
+
+/* ---------- Têtes de section ---------- */
+.tete { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(20px, 6vw, 96px); align-items: end; }
+.tete p { font-size: 18px; color: var(--ink-2); max-width: 34em; }
+
+/* ---------- La journée ---------- */
+.journee { padding: var(--section-y) 0; background: var(--surface-2); }
+.moments { position: relative; display: grid; gap: clamp(56px, 7vw, 104px); margin-top: clamp(48px, 6vw, 88px); }
+.moments::before, .moments::after { content: ""; position: absolute; left: 7px; top: 14px; bottom: 0; width: 3px; border-radius: 3px; background: var(--line); }
+.moments::after { background: var(--teal); transform: scaleY(var(--avance, 0)); transform-origin: top; }
+.no-js .moments::after { transform: none; }
+.moment { position: relative; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-left: clamp(36px, 5vw, 72px); scroll-margin-top: 44px; }
+.moment::before { content: ""; position: absolute; z-index: 1; left: 0; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--teal); }
+.moment-nom { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 18px; font-weight: 750; color: var(--teal-ink); }
+.moment h3 { margin-top: 12px; font-size: clamp(27px, 2.7vw, 38px); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.moment-texte > p:not(.moment-nom) { margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 30em; }
+.moment-liens { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.moment-liens a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: var(--teal-ink); }
+
+/* ---------- Autour du chirurgien ---------- */
+.entourage { padding: var(--section-y) 0; background: var(--deep); }
+.entourage h2 { max-width: 15em; }
+.gens { margin-top: clamp(36px, 5vw, 68px); }
+.gens > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 112px; gap: 8px clamp(20px, 4vw, 64px); align-items: baseline; padding: clamp(20px, 2.2vw, 30px) 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.gens > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.gens dt { font-size: clamp(25px, 2.6vw, 36px); line-height: 1.15; font-weight: 750; letter-spacing: -.03em; }
+.gens dd p { font-size: 18px; color: #cfdde6; max-width: 36em; }
+.gens dd:last-child:not(:nth-child(2)) { justify-self: end; }
+
+/* ---------- Modules ---------- */
+.modules { padding: var(--section-y) 0; background: var(--surface); }
+.modules-suite { margin-top: 26px; font-size: 17px; color: var(--ink-2); }
+.modules-suite a { color: var(--teal-ink); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Fondateur ---------- */
+.origine { padding: var(--section-y) 0; background: var(--surface); }
+.origine-grille { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.origine-grille > div:first-child > p { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 33em; }
+.origine-grille .origine-nom { font-size: 17px; }
+.origine-nom b { display: block; font-size: 19px; font-weight: 800; color: var(--ink); }
+.invitation { padding: clamp(28px, 3.4vw, 48px); border-radius: 30px; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.invitation h3 { font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -.03em; }
+.invitation p { margin: 14px 0 26px; font-size: 18px; color: var(--ink-2); }
+
+.footer-bottom a { color: inherit; }
+
+/* ---------- Écrans moyens et téléphones ---------- */
+@media (max-width: 980px) {
+  .accueil-texte, .tete, .origine-grille { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .accueil-suite { max-width: 640px; }
+  .moment { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .moment::before { top: 6px; margin-top: 0; }
+  .gens > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .gens dt { order: 1; } .gens dd:last-child:not(:nth-child(2)) { order: 2; align-self: center; } .gens dd:nth-child(2) { order: 3; grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .accueil { padding-bottom: 34px; }
+  .accueil-actions .btn { width: 100%; }
+  .fil { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; margin-top: 2px; }
+  .fil-etape > span { margin-top: -10px; font-size: 16px; }
+  .lecteur { width: auto; margin-inline: calc(var(--gutter) * -.5); border-radius: 18px; }
+  .lecteur-affiche:focus-visible { border-radius: 18px; }
+  .lecteur-bouton { bottom: 7px; gap: 9px; padding: 3px 15px 3px 3px; font-size: 0; }
+  .lecteur-bouton b { font-size: 15px; }
+  .lecteur-bouton .icon { width: 32px; height: 32px; padding: 8px 7px 8px 9px; }
+  .moments { gap: 60px; }
+  .moment-texte > p:not(.moment-nom) { font-size: 17px; }
+  .moments::before, .moments::after { display: none; }
+  .moment { padding-left: 0; gap: 24px; } .moment::before { display: none; }
+}

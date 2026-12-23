@@ -1,1237 +1,602 @@
 <!doctype html>
 <html lang="fr" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS</title>
-  <meta name="description" content="Logiciel en développement pour chirurgiens et spécialistes de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.">
-  <link rel="canonical" href="https://honolys.fr/">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#071f34">
-  <meta name="color-scheme" content="light dark">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS">
-  <meta property="og:description" content="Logiciel en développement pour médecins de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.">
-  <meta property="og:image" content="https://honolys.fr/assets/video-poster.jpg">
-  <meta property="og:url" content="https://honolys.fr/">
-  <meta property="og:site_name" content="HONOLYS">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/logo/favicon-48.png" sizes="48x48" type="image/png">
-  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-  <link rel="manifest" href="assets/site.webmanifest">
-  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261129-bureau">
-  <link rel="stylesheet" href="security.css?v=20261018-security-reference">
-  <script src="app.js?v=20261216-contact-2" defer></script>
-  <script src="security.js?v=20261018-security-reference" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","email":"contact@honolys.fr","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : devis d’honoraires, paiements, suivi OPTAM-ACO et programmation des interventions.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"@id":"https://honolys.fr/#organization"},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS</title>
+<meta name="description" content="Logiciel pour chirurgiens et spécialistes de secteur 2 : consultation, bloc, visite, sortie, devis d’honoraires et suivi OPTAM-ACO. Projet en développement.">
+<link rel="canonical" href="https://honolys.fr/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://honolys.fr/mentions.html#propriete">
+<meta name="theme-color" content="#071f34">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://app.honolys.fr; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="HONOLYS. De la consultation aux honoraires, un seul fil.">
+<meta property="og:description" content="Logiciel pour chirurgiens et spécialistes de secteur 2 : consultation, bloc, visite, sortie et honoraires. Projet en développement.">
+<meta property="og:image" content="https://honolys.fr/assets/honolys-partage.jpg">
+<meta property="og:url" content="https://honolys.fr/">
+<meta property="og:site_name" content="HONOLYS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="visuels.css?v=20261223">
+<link rel="stylesheet" href="accueil.css?v=20261223">
+<link rel="stylesheet" href="security.css?v=20261223">
+<script src="protection.js?v=20261223" defer></script>
+<script src="app.js?v=20261223" defer></script>
+<script src="security.js?v=20261018-security-reference" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://honolys.fr/#organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : consultation, bloc, visite, sortie, devis d’honoraires, règlements et suivi OPTAM-ACO.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":"https://honolys.fr/contact.html","availableLanguage":"fr"}},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"},"copyrightHolder":{"@id":"https://honolys.fr/#organization"},"copyrightYear":2026,"usageInfo":"https://honolys.fr/mentions.html#propriete"}]}</script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Aller au contenu</a>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
-  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10-6.4a.8.8 0 0 0 0-1.4l-10-6.4a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4.2h4.2"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
-    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.8a7 7 0 1 0 0 10.4"/><path d="M4.5 10.2h9M4.5 13.8h9"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4.5"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.6 14.6a6.2 6.2 0 0 1 2.6 5.4"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.8h4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.4c0 4.6-3.2 8.3-7.5 9.6-4.3-1.3-7.5-5-7.5-9.6V6z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></symbol>
-    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8.2L4 20.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0-4.2-4.2L4 15.8z"/><path d="M13.6 6.2l4.2 4.2"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4.9 2 6.4 2 6.4H4S6 14.9 6 10"/><path d="M10 19.4a2 2 0 0 0 4 0"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.6L12 13l8.4-6.4"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.4h3"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.5a7.4 7.4 0 0 1 14.8 0"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4.5M8 8.5l4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
-    <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4M14 12H4"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".6"/><circle cx="4.8" cy="12" r=".6"/><circle cx="4.8" cy="17.5" r=".6"/></symbol>
-    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 3.5z"/><path d="M12 12v6.2a2.1 2.1 0 0 1-4.2 0"/></symbol>
-    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V6h5V3h6v3h5v15H4zM10 21v-5h4v5M12 5v6M9 8h6M7 13h.01M17 13h.01"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
-  </svg>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4M14 12H4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.6L12 13l8.4-6.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.500V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.5a7.4 7.4 0 0 1 14.8 0"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.8 4.7a3.4 3.4 0 0 1 0 6.600"/><path d="M18.6 14.6a6.2 6.2 0 0 1 2.6 5.4"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.8a7 7 0 1 0 0 10.4"/><path d="M4.5 10.2h9M4.5 13.8h9"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V6h5V3h6v3h5v15H4zM10 21v-5h4v5M12 5v6M9 8h6M7 13h.01M17 13h.01"/></symbol>
+</svg>
 
-  <header class="site-header" id="site-header">
-    <div class="wrap header-bar">
-      <a class="brand" href="#top">
-        <span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span>
-        <span class="brand-name">HONOLYS</span>
-        <span class="visually-hidden">, retour en haut de page</span>
+<header class="site-header" id="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#top">
+      <span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span>
+      <span class="brand-name">HONOLYS</span>
+      <span class="visually-hidden">, retour en haut de page</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#film">Le film</a></li>
+        <li><a href="#journee">La journée</a></li>
+        <li><a href="#equipe">L’équipe</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#securite">Sécurité</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="https://app.honolys.fr" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Connexion<span class="visually-hidden"> à l’application HONOLYS, nouvel onglet</span>
       </a>
-      <nav class="main-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#film">Le film</a></li>
-          <li><a href="#mutuelle">Mutuelle</a></li>
-          <li><a href="#journee">Une journée</a></li>
-          <li><a href="#modules">Modules</a></li>
-          <li><a href="#securite">Sécurité</a></li>
-          <li><a href="#questions">Questions</a></li>
-          <li><a href="tarifs.html">Tarifs et abonnement</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a class="header-login" href="https://app.honolys.fr" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Connexion<span class="visually-hidden"> à l’application HONOLYS, nouvel onglet</span>
-        </a>
-        <a class="btn btn-teal btn-sm header-cta" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
-        <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-dialog">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Ouvrir le menu</span>
-        </button>
+      <a class="btn btn-teal btn-sm header-cta" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Ouvrir le menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- Accueil : le fil -->
+<section class="accueil on-dark" aria-labelledby="accueil-titre">
+  <div class="wrap accueil-texte">
+    <div>
+      <p class="accueil-public">Logiciel pour chirurgiens et médecins spécialistes de secteur 2</p>
+      <h1 id="accueil-titre">De la consultation aux honoraires, un seul fil.</h1>
+    </div>
+    <div class="accueil-suite">
+      <p class="accueil-promesse">HONOLYS réunit vos consultations, votre programme opératoire, vos patients hospitalisés et vos honoraires. Ce que vous saisissez une fois sert partout, et aucun devis, aucune ordonnance ne part sans votre accord.</p>
+      <div class="accueil-actions" id="hero-actions">
+        <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+        <a class="lien-clair lien-film" href="#film" data-film><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Voir le film</a>
       </div>
     </div>
-    <div class="reading-progress" aria-hidden="true"><span></span></div>
-  </header>
+  </div>
 
-  <main id="main" tabindex="-1">
+  <nav class="fil" aria-label="Les moments de la journée" data-visuel>
+    <a class="fil-etape" href="#consultation">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-amorce" pathLength="1" d="M-1400 200H0"/>
+        <path class="fil-trait" pathLength="1" d="M0 200H26C66 202 88 190 88 162V128C62 124 50 104 50 76V52c0-9 5-14 14-14M50 76c0 28 14 48 38 52C112 124 126 104 126 76V52c0-9-5-14-14-14M88 128v34c0 28 16 40 38 40 24 0 40-14 40-40v-14c-13 0-23-10-23-23s10-23 23-23 23 10 23 23-10 23-23 23v14c0 26 12 38 34 38h40"/>
+      </svg>
+      <span>Consultation</span>
+    </a>
+    <a class="fil-etape" href="#bloc">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-trait" pathLength="1" d="M0 200H48C60 200 66 192 74 183L138 106.500l5-1.500L201 38C206 64 189 92 158.500 110l-8 6.500L90 190C84 197 88 200 98 200H240"/>
+      </svg>
+      <span>Bloc</span>
+    </a>
+    <a class="fil-etape" href="#visite">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-trait" pathLength="1" d="M0 200H26V90c0-9 12-9 12 0v64H58a16 16 0 1 1 20-6C92 150 98 118 126 118s34 28 68 30V122c0-9 12-9 12 0v50H38H206V200H240"/>
+      </svg>
+      <span>Visite</span>
+    </a>
+    <a class="fil-etape" href="#sortie">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-trait" pathLength="1" d="M0 200H42V124L120 60l78 64v76H138v-42a18 18 0 0 0-36 0v42H240"/>
+      </svg>
+      <span>Sortie</span>
+    </a>
+    <a class="fil-etape" href="#honoraires">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-trait" pathLength="1" d="M0 200H120A64 64 0 0 0 169 177.100 64 64 0 0 1 120 200 64 64 0 0 1 120 72 64 64 0 0 1 169 94.900 64 64 0 0 0 57.600 122H142 38 57.600A64 64 0 0 0 57.600 150H134 38 57.600A64 64 0 0 0 120 200H240"/>
+      </svg>
+      <span>Honoraires</span>
+    </a>
+    <div class="fil-etape fil-fin">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="fil-trait" pathLength="1" d="M0 200H34l8-4 9 7 9-44 12 74 10-38 7 5H110"/>
+      </svg>
+      <i aria-hidden="true"><img src="assets/logo/honolys-logo-128.png" alt="" width="64" height="64"></i>
+      <span>Un seul dossier</span>
+    </div>
+  </nav>
 
-    <!-- ACCUEIL -->
-    <section class="hero on-dark" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">Pour les médecins spécialistes et chirurgiens de secteur&nbsp;2</p>
-          <h1 class="hero-title" id="hero-title"><span class="ht-strong">Gestion des honoraires.</span> <span class="ht-light">Pour le secteur 2.</span></h1>
-          <p class="hero-lead">Le logiciel HONOLYS est conçu pour réunir les devis d’honoraires, les paiements, le suivi des engagements OPTAM et OPTAM-ACO et la programmation des interventions dans un même environnement. Projet en développement : les fonctions et leurs conditions de disponibilité sont précisées avant toute utilisation.</p>
-          <div class="hero-actions" id="hero-actions">
-            <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
-            <button class="film-chip" type="button" data-play-film>
-              <span class="film-chip-thumb" aria-hidden="true"><img src="assets/video-poster-640.webp?v=10" alt="" width="96" height="54"><span class="film-chip-disc"><svg class="icon"><use href="#i-play"/></svg></span></span>
-              <span class="film-chip-text"><b>Voir le film</b><span>2&nbsp;minutes, avec le son</span></span>
-            </button>
-          </div>
-          <nav class="hero-shortcuts" aria-label="Découvrir HONOLYS">
-            <a href="#modules"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Explorer les modules</a>
-            <a href="#securite"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Données et sécurité</a>
-          </nav>
-          <p class="hero-app">Déjà inscrit&nbsp;? <a href="https://app.honolys.fr" target="_blank" rel="noopener">Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a></p>
+  <p class="wrap accueil-etat">Projet en développement. Déjà inscrit ? <a href="https://app.honolys.fr" target="_blank" rel="noopener">Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a></p>
+</section>
+
+<!-- Le film -->
+<section class="film on-dark" id="film" aria-labelledby="film-titre">
+  <div class="wrap">
+    <div class="tete">
+      <h2 id="film-titre">HONOLYS en deux minutes.</h2>
+      <p>Un dossier suivi de la date opératoire au dernier règlement. En musique, sans voix off, avec des écrans illustratifs et des données fictives.</p>
+    </div>
+    <div class="lecteur" id="lecteur">
+      <video id="film-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="assets/honolys-film-affiche.webp" width="1920" height="1080" aria-label="Film de présentation HONOLYS, deux minutes, en musique" aria-describedby="film-texte">
+        <source src="assets/honolys-presentation-v10.mp4" type="video/mp4">
+        <p>Votre navigateur ne lit pas cette vidéo. Le film est résumé en texte sous le lecteur.</p>
+      </video>
+      <button class="lecteur-affiche" type="button" data-film>
+        <img src="assets/honolys-film-affiche.webp" srcset="assets/honolys-film-affiche-800.webp 800w, assets/honolys-film-affiche.webp 1600w" sizes="(max-width: 1320px) 94vw, 1240px" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <span class="lecteur-bouton"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><b>Lire le film</b> 2 minutes, avec le son</span></span>
+      </button>
+      <p class="lecteur-etat" id="film-etat" role="status"></p>
+    </div>
+    <details class="film-resume">
+      <summary>Le film en texte</summary>
+      <p id="film-texte">Trop d’outils pour un seul dossier : HONOLYS les réunit. Le chirurgien fixe la date de l’intervention, prépare les documents et les envoie après les avoir validés. Le patient les lit et les signe depuis son espace. Les honoraires se règlent à la sortie, les reversions se vérifient et les engagements OPTAM-ACO se suivent toute l’année. Les données de santé restent dans un hébergement HDS. Le film se termine sur une invitation à demander une présentation.</p>
+    </details>
+  </div>
+</section>
+
+<!-- La journée -->
+<section class="journee" id="journee" aria-labelledby="journee-titre">
+  <div class="wrap">
+    <div class="tete">
+      <h2 id="journee-titre">HONOLYS prend la dictée, vous suit en visite et prépare la sortie.</h2>
+      <p>Trois nouveautés de décembre, dans une journée qui se tient d’un bout à l’autre. Leurs écrans restent masqués ici : ils se découvrent en présentation.</p>
+    </div>
+
+    <ol class="moments" id="moments">
+      <li class="moment" id="consultation">
+        <div class="moment-texte">
+          <p class="moment-nom">Consultation <span class="neuf">Nouveau</span></p>
+          <h3>Vous parlez, le compte rendu s’écrit.</h3>
+          <p>La dictée médicale remplit le courrier sur votre papier à en-tête. Vous relisez, vous signez, il est prêt pour le médecin traitant.</p>
         </div>
+        <div class="visuel v-dictee" data-visuel>
+          <svg viewBox="0 0 660 420" role="img" aria-label="Illustration : une voix devient un courrier, puis une signature. Le contenu est masqué.">
+            <path class="t" d="M0 210H38"/>
+            <g class="voix">
+              <rect x="44" y="203" width="6" height="14" rx="3"/><rect x="57" y="197" width="6" height="26" rx="3"/><rect x="70" y="186" width="6" height="48" rx="3"/><rect x="83" y="195" width="6" height="30" rx="3"/><rect x="96" y="175" width="6" height="70" rx="3"/><rect x="109" y="158" width="6" height="104" rx="3"/><rect x="122" y="179" width="6" height="62" rx="3"/><rect x="135" y="166" width="6" height="88" rx="3"/><rect x="148" y="144" width="6" height="132" rx="3"/><rect x="161" y="162" width="6" height="96" rx="3"/><rect x="174" y="181" width="6" height="58" rx="3"/><rect x="187" y="154" width="6" height="112" rx="3"/><rect x="200" y="173" width="6" height="74" rx="3"/><rect x="213" y="190" width="6" height="40" rx="3"/><rect x="226" y="180" width="6" height="60" rx="3"/><rect x="239" y="196" width="6" height="28" rx="3"/><rect x="252" y="202" width="6" height="16" rx="3"/>
+            </g>
+            <path class="t" d="M264 210H372"/>
+            <rect class="papier" x="344" y="34" width="256" height="352" rx="12"/>
+            <rect class="accent" x="368" y="58" width="26" height="26" rx="8"/>
+            <g class="encre">
+              <rect x="404" y="62" width="82" height="7" rx="3.500"/><rect x="404" y="76" width="56" height="6" rx="3"/>
+              <rect x="504" y="104" width="72" height="6" rx="3"/><rect x="504" y="117" width="54" height="6" rx="3"/><rect x="504" y="130" width="64" height="6" rx="3"/>
+            </g>
+            <g class="encre ecrit">
+              <rect x="368" y="164" width="208" height="8" rx="4"/><rect x="368" y="185" width="194" height="8" rx="4"/><rect x="368" y="206" width="208" height="8" rx="4"/><rect x="368" y="227" width="150" height="8" rx="4"/><rect x="368" y="256" width="202" height="8" rx="4"/><rect x="368" y="277" width="112" height="8" rx="4"/>
+            </g>
+            <g class="tampon"><rect x="372" y="312" width="82" height="46" rx="8"/><path d="M384 326h48M384 336h58M384 346h34"/></g>
+            <path class="signature" pathLength="1" d="M478 348c8-34 26-54 32-42 7 14-20 46-14 48 8 2 18-38 28-36 8 2-8 30 2 32 9 1 12-22 20-20 6 1-2 16 6 17 8 1 14-7 24-12"/>
+          </svg>
+        </div>
+      </li>
 
-        <div class="hero-visual">
-          <div class="hero-stage is-playing" id="hero-stage" role="img" aria-label="Illustration, données fictives : le dossier d’honoraires de M. Moreau pour une posthectomie. Le patient confirme la bonne réception du devis de 150 euros, la caution est enregistrée sans débit, la sortie est confirmée et le lien de règlement part par SMS, puis le patient règle à sa sortie et le dossier passe à Réglé. Le téléphone du patient affiche Réglé, merci M. Moreau.">
-            <div class="screen hs-fees">
-              <div class="screen-head">
-                <span class="app-icon"><svg class="icon"><use href="#i-euro"/></svg></span>
-                <span class="screen-title"><b>Honoraires</b><small>Posthectomie, M.&nbsp;Moreau</small></span>
-                <span class="swap swap-status"><span class="chip chip-wait">En cours</span><span class="chip chip-ok"><svg class="icon"><use href="#i-check"/></svg>Réglé</span></span>
-              </div>
-              <div class="fee-amount"><span>Dépassement d’honoraires</span><strong>150&nbsp;€</strong></div>
-              <div class="split-bar"><i style="--w:66.7%"></i></div>
-              <div class="split-legend"><span><i class="dot dot-teal"></i>Mutuelle (estimation) <b>100&nbsp;€</b></span><span><i class="dot dot-rail"></i>Reste à charge <b>50&nbsp;€</b></span></div>
-              <ol class="h-steps">
-                <li style="--i:0"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span class="h-step-text">Devis bien reçu par le patient</span><span class="h-step-date">3&nbsp;oct.</span></li>
-                <li style="--i:1"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span class="h-step-text">Caution&nbsp;: carte enregistrée, aucun débit</span><span class="h-step-date">3&nbsp;oct.</span></li>
-                <li style="--i:2"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span class="h-step-text">Sortie confirmée, lien de règlement par SMS</span><span class="h-step-date">27&nbsp;oct.</span></li>
-                <li style="--i:3"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span class="h-step-text">Réglé par le patient à sa sortie</span><span class="h-step-date">27&nbsp;oct.</span></li>
-                <li style="--i:4"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span class="h-step-text">Facture et ordonnances postopératoires déposées</span><span class="h-step-date">27&nbsp;oct.</span></li>
-              </ol>
-              <div class="month-total"><span>Encaissé ce mois</span><strong class="swap swap-total"><span>14&nbsp;173&nbsp;€</span><span>14&nbsp;323&nbsp;€</span></strong></div>
-            </div>
-            <div class="device hs-phone">
-              <div class="device-screen">
-                <div class="device-bar"><span>14:05</span><span class="device-island"></span><span class="device-batt"></span></div>
-                <div class="device-app"><span class="device-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="18" height="18"></span><b>HONOLYS</b><span>Mon parcours</span></div>
-                <div class="swap swap-phone">
-                  <div class="hp-wait">
-                    <p class="hp-hello">Bonjour M.&nbsp;Moreau</p>
-                    <p class="hp-line">Votre règlement de 150&nbsp;€ est disponible&nbsp;: en une fois, ou en 3 ou 4&nbsp;fois.</p>
-                  </div>
-                  <div class="hp-done">
-                    <span class="hp-check"><svg class="icon"><use href="#i-check"/></svg></span>
-                    <p class="hp-big">Réglé</p>
-                    <p class="hp-line">Merci, M.&nbsp;Moreau.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <li class="moment" id="bloc">
+        <div class="moment-texte">
+          <p class="moment-nom">Bloc</p>
+          <h3>La date est fixée, tout le monde le sait.</h3>
+          <p>L’intervention trouve sa place dans votre programme pendant que le patient est encore en face de vous. Ses documents se préparent dans la foulée et votre secrétariat est prévenu.</p>
+        </div>
+        <div class="visuel v-bloc" data-visuel>
+          <svg viewBox="0 0 660 420" role="img" aria-label="Illustration : une intervention rejoint une place libre dans la semaine. Le contenu est masqué.">
+            <path class="t" d="M0 218H403M483 218H660"/>
+            <g class="cadre"><rect x="54" y="46" width="100" height="328" rx="14"/><rect x="167" y="46" width="100" height="328" rx="14"/><rect x="280" y="46" width="100" height="328" rx="14"/><rect x="393" y="46" width="100" height="328" rx="14"/><rect x="506" y="46" width="100" height="328" rx="14"/></g>
+            <g class="masque"><rect x="68" y="62" width="44" height="8" rx="4"/><rect x="181" y="62" width="52" height="8" rx="4"/><rect x="294" y="62" width="40" height="8" rx="4"/><rect x="407" y="62" width="48" height="8" rx="4"/><rect x="520" y="62" width="44" height="8" rx="4"/></g>
+            <g class="plein"><rect x="64" y="92" width="80" height="64" rx="10"/><rect x="64" y="166" width="80" height="96" rx="10"/><rect x="177" y="122" width="80" height="122" rx="10"/><rect x="290" y="92" width="80" height="48" rx="10"/><rect x="290" y="150" width="80" height="78" rx="10"/><rect x="290" y="292" width="80" height="58" rx="10"/><rect x="403" y="92" width="80" height="74" rx="10"/><rect x="403" y="272" width="80" height="56" rx="10"/><rect x="516" y="156" width="80" height="106" rx="10"/></g>
+            <g class="masque"><rect x="76" y="106" width="44" height="6" rx="3"/><rect x="76" y="118" width="30" height="6" rx="3"/><rect x="76" y="180" width="50" height="6" rx="3"/><rect x="76" y="192" width="36" height="6" rx="3"/><rect x="189" y="136" width="46" height="6" rx="3"/><rect x="189" y="148" width="54" height="6" rx="3"/><rect x="302" y="106" width="38" height="6" rx="3"/><rect x="302" y="164" width="50" height="6" rx="3"/><rect x="302" y="176" width="32" height="6" rx="3"/><rect x="302" y="306" width="44" height="6" rx="3"/><rect x="415" y="106" width="50" height="6" rx="3"/><rect x="415" y="118" width="34" height="6" rx="3"/><rect x="415" y="286" width="42" height="6" rx="3"/><rect x="528" y="170" width="48" height="6" rx="3"/><rect x="528" y="182" width="36" height="6" rx="3"/></g>
+            <rect class="libre" x="403" y="176" width="80" height="86" rx="10"/>
+            <g class="arrive"><rect class="accent" x="403" y="176" width="80" height="86" rx="10"/><g class="nuit"><rect x="415" y="190" width="46" height="6" rx="3"/><rect x="415" y="202" width="32" height="6" rx="3"/></g><path class="coche" pathLength="1" d="M432 236l9 9 17-19"/></g>
+          </svg>
+        </div>
+      </li>
+
+      <li class="moment" id="visite">
+        <div class="moment-texte">
+          <p class="moment-nom">Visite <span class="neuf">Nouveau</span></p>
+          <h3>De chambre en chambre, le service tient dans votre main.</h3>
+          <p>Sur votre téléphone, vos hospitalisés et leur suivi du jour. Ce que vous notez au lit du patient vous attend déjà au cabinet.</p>
+        </div>
+        <div class="visuel v-visite" data-visuel>
+          <svg viewBox="0 0 660 420" role="img" aria-label="Illustration : un parcours de chambre en chambre, relié à un téléphone. Le contenu est masqué.">
+            <g class="cadre"><rect x="28" y="40" width="90" height="106" rx="12"/><rect x="130" y="40" width="90" height="106" rx="12"/><rect x="232" y="40" width="90" height="106" rx="12"/><rect x="334" y="40" width="90" height="106" rx="12"/><rect x="28" y="274" width="90" height="106" rx="12"/><rect x="130" y="274" width="90" height="106" rx="12"/><rect x="232" y="274" width="90" height="106" rx="12"/><rect x="334" y="274" width="90" height="106" rx="12"/></g>
+            <g class="lit"><path d="M48 66h50v34H48z"/><path d="M150 66h50v34h-50z"/><path d="M252 66h50v34h-50z"/><path d="M354 66h50v34h-50z"/><path d="M48 320h50v34H48z"/><path d="M150 320h50v34h-50z"/><path d="M252 320h50v34h-50z"/><path d="M354 320h50v34h-50z"/></g>
+            <path class="t parcours" pathLength="1" d="M0 210H62q11 0 11-11v-45q0-6 0 0v45q0 11 11 11h80q11 0 11 11v41q0 6 0 0v-41q0-11 11-11h80q11 0 11-11v-45q0-6 0 0v45q0 11 11 11h80q11 0 11 11v41q0 6 0 0v-41q0-11 11-11h89"/>
+            <g class="vus"><circle cx="73" cy="122" r="11"/><circle cx="175" cy="298" r="11"/><circle cx="277" cy="122" r="11"/><circle cx="379" cy="298" r="11"/></g>
+            <g class="vus-c"><path d="M68 122l4 4 7-8"/><path d="M170 298l4 4 7-8"/><path d="M272 122l4 4 7-8"/><path d="M374 298l4 4 7-8"/></g>
+            <rect class="tel" x="470" y="30" width="162" height="360" rx="30"/>
+            <rect class="papier" x="480" y="40" width="142" height="340" rx="22"/>
+            <circle class="accent" cx="506" cy="80" r="13"/>
+            <g class="encre"><rect x="528" y="70" width="66" height="7" rx="3.500"/><rect x="528" y="83" width="44" height="6" rx="3"/><rect x="496" y="112" width="110" height="1.500"/></g>
+            <path class="coeur" pathLength="1" d="M480 210h36l6-4 7 6 8-46 11 74 8-36 6 6h60"/>
+            <g class="encre"><rect x="496" y="130" width="58" height="6" rx="3"/><rect x="496" y="268" width="96" height="7" rx="3.500"/><rect x="496" y="283" width="74" height="7" rx="3.500"/><rect x="496" y="298" width="86" height="7" rx="3.500"/></g>
+            <rect class="fort" x="496" y="326" width="110" height="36" rx="12"/>
+            <rect class="clair" x="526" y="341" width="50" height="6" rx="3"/>
+            <path class="t" d="M633 210H660"/>
+          </svg>
+        </div>
+      </li>
+
+      <li class="moment" id="sortie">
+        <div class="moment-texte">
+          <p class="moment-nom">Sortie <span class="neuf">Nouveau</span></p>
+          <h3>Vous validez la sortie, la suite s’enchaîne.</h3>
+          <p>Un seul geste, et votre patient repart avec ce qu’il lui faut. Votre secrétariat sait où en est chaque dossier sans vous appeler.</p>
+        </div>
+        <div class="visuel v-sortie" data-visuel>
+          <svg viewBox="0 0 660 420" role="img" aria-label="Illustration : une validation se propage au patient, au secrétariat et aux honoraires. Le contenu est masqué.">
+            <path class="t" d="M0 210H122"/>
+            <g class="t branches"><path pathLength="1" d="M254 210C340 210 336 92 430 92"/><path pathLength="1" d="M254 210H470"/><path pathLength="1" d="M254 210C340 210 336 328 430 328"/></g>
+            <path class="t" d="M562 210H660"/>
+            <circle class="onde" cx="188" cy="210" r="66"/><circle class="onde onde-2" cx="188" cy="210" r="66"/>
+            <circle class="accent" cx="188" cy="210" r="66"/>
+            <path class="coche grande" pathLength="1" d="M160 212l20 20 38-43"/>
+            <g class="noeud"><rect x="430" y="46" width="92" height="92" rx="26"/><rect x="470" y="164" width="92" height="92" rx="26"/><rect x="430" y="282" width="92" height="92" rx="26"/></g>
+            <g class="picto"><use href="#i-user" x="454" y="70" width="44" height="44"/><use href="#i-people" x="494" y="188" width="44" height="44"/><use href="#i-euro" x="454" y="306" width="44" height="44"/></g>
+            <g class="masque"><rect x="538" y="80" width="84" height="8" rx="4"/><rect x="538" y="97" width="54" height="8" rx="4"/><rect x="538" y="316" width="70" height="8" rx="4"/><rect x="538" y="333" width="92" height="8" rx="4"/></g>
+          </svg>
+        </div>
+      </li>
+
+      <li class="moment" id="honoraires">
+        <div class="moment-texte">
+          <p class="moment-nom">Honoraires</p>
+          <h3>Vos honoraires, suivis jusqu’au dernier règlement.</h3>
+          <p>Un devis clair avant l’intervention, un règlement simple après. Et vos engagements OPTAM-ACO sous les yeux toute l’année, avant que l’écart ne se creuse.</p>
+          <p class="moment-liens"><a href="honoraires-medicaux.html">Honoraires médicaux</a><a href="optam-aco.html">Suivi OPTAM et OPTAM-ACO</a></p>
+        </div>
+        <div class="visuel v-annee" data-visuel>
+          <svg viewBox="0 0 660 420" role="img" aria-label="Illustration : une année d’activité suivie mois par mois, sous une limite. Les montants sont masqués.">
+            <g class="masque"><rect x="58" y="50" width="168" height="26" rx="9"/><rect x="58" y="90" width="96" height="9" rx="4.500"/></g>
+            <circle class="anneau-fond" cx="566" cy="82" r="34"/><circle class="anneau" pathLength="1" cx="566" cy="82" r="34"/><path class="coche-claire" pathLength="1" d="M552 83l10 10 19-21"/>
+            <path class="limite" d="M40 158H620"/>
+            <g class="mois"><rect x="58" y="312" width="28" height="50" rx="7"/><rect x="104" y="296" width="28" height="66" rx="7"/><rect x="150" y="284" width="28" height="78" rx="7"/><rect x="196" y="290" width="28" height="72" rx="7"/><rect x="242" y="264" width="28" height="98" rx="7"/><rect x="288" y="250" width="28" height="112" rx="7"/><rect x="334" y="256" width="28" height="106" rx="7"/><rect x="380" y="234" width="28" height="128" rx="7"/><rect x="426" y="222" width="28" height="140" rx="7"/><rect x="472" y="210" width="28" height="152" rx="7"/></g>
+            <g class="avenir"><rect x="518" y="202" width="28" height="160" rx="7"/><rect x="564" y="196" width="28" height="166" rx="7"/></g>
+            <path class="t courbe" pathLength="1" d="M0 306C30 304 50 298 72 292S100 280 118 276 148 266 164 264 194 272 210 270 238 248 256 244 286 232 302 230 330 238 348 236 376 218 394 214 424 204 440 202 470 192 486 190"/>
+            <path class="t projete" d="M486 190C520 184 560 178 590 176S640 174 660 174"/>
+            <circle class="halo" cx="486" cy="190" r="16"/><circle class="accent" cx="486" cy="190" r="7"/>
+          </svg>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Autour du chirurgien -->
+<section class="entourage on-dark" id="equipe" aria-labelledby="equipe-titre">
+  <div class="wrap">
+    <h2 id="equipe-titre">Autour de vous, chacun avance au même pas.</h2>
+    <dl class="gens">
+      <div>
+        <dt>Votre secrétariat</dt>
+        <dd><p>Patients du jour, programme, règlements : la même journée que vous, au même moment, pour un ou plusieurs praticiens. Sans jamais modifier le contenu médical.</p></dd>
+        <dd><span class="neuf">Nouveau</span></dd>
+      </div>
+      <div>
+        <dt>Votre patient</dt>
+        <dd><p>Il lit, signe, pose ses questions et règle depuis son espace, sans rien installer. Sans internet, un parcours papier prend le relais.</p></dd>
+      </div>
+      <div>
+        <dt>L’anesthésiste</dt>
+        <dd><p>Le rendez-vous d’anesthésie est suivi jusqu’à l’intervention. Personne ne découvre la veille qu’il manque.</p></dd>
+        <dd><span class="neuf">Nouveau</span></dd>
+      </div>
+      <div>
+        <dt>Vos confrères</dt>
+        <dd><p>Une messagerie entre praticiens HONOLYS, pour échanger sans passer par votre téléphone personnel.</p></dd>
+        <dd><span class="neuf">Nouveau</span></dd>
+      </div>
+      <div>
+        <dt>Votre téléphone</dt>
+        <dd><p>HONOLYS Pro pour vous, HONOLYS Patient pour vos patients. Les deux applications arrivent sur Android et iPhone.</p></dd>
+        <dd><span class="neuf bientot">Bientôt</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Modules -->
+<section class="modules" id="modules" aria-labelledby="modules-titre">
+  <div class="wrap">
+    <div class="tete">
+      <h2 id="modules-titre">Trois modules qui s’emboîtent.</h2>
+      <p>Commencez par le premier, ajoutez les suivants quand vous en avez besoin : chacun contient le précédent. Le planning opératoire et le secrétariat pour plusieurs praticiens sont dans les trois.</p>
+    </div>
+    <div class="boites">
+      <div class="boite boite-3">
+        <div class="boite boite-2">
+          <div class="boite boite-1">
+            <h3>Honoraires</h3>
+            <p>Sécuriser vos devis, vos règlements et votre comptabilité.</p>
           </div>
-          <div class="hero-visual-foot">
-            <p>Interface illustrative, données fictives. HONOLYS est en cours de développement.</p>
-            <button class="replay" type="button" id="hero-replay" hidden><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Rejouer l’animation</button>
+          <div class="boite-texte">
+            <h3>Programmation</h3>
+            <p>Préparer l’intervention avec le patient et suivre vos engagements OPTAM-ACO.</p>
           </div>
+        </div>
+        <div class="boite-texte">
+          <h3>Dossiers</h3>
+          <p>Retrouver l’essentiel médical du patient, de la consultation au suivi.</p>
         </div>
       </div>
-      <svg class="pulse-line" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56H210l8-4 10 5h70l9-3 12 5h96l9-5 8 5 7-33 8 58 10-30 9 2h214l12-4 13 5h84l8-4 8 4 9-34 8 56 8-28 10 2h150l12-3 12 4h132l8-2 8 2 8-19 7 35 9-18h232"/></svg>
-    </section>
+    </div>
+    <p class="modules-suite">La disponibilité de chaque fonction est précisée en présentation. <a href="tarifs.html">Tarifs et modules du secteur 2</a></p>
+  </div>
+</section>
 
-    <!-- CONSTAT -->
-    <section class="section constat" aria-labelledby="constat-title">
-      <div class="wrap constat-grid">
-        <div class="constat-copy">
-          <h2 id="constat-title">Trop d’outils pour un seul dossier.</h2>
-          <p>Le devis dans un logiciel, la réponse de la mutuelle par courriel, la relance au téléphone, les reversions dans un tableur, le suivi OPTAM ailleurs encore. HONOLYS remet ces étapes dans un seul fil, autour du dossier du patient.</p>
-        </div>
-        <div class="thread" id="thread">
-          <ul class="thread-chips" role="list" aria-label="Ce que HONOLYS relie">
-            <li style="--x:-26px;--y:-46px;--r:-9deg"><svg class="icon" aria-hidden="true"><use href="#i-euro"/></svg>Devis</li>
-            <li style="--x:20px;--y:40px;--r:6deg"><svg class="icon" aria-hidden="true"><use href="#i-umbrella"/></svg>Mutuelles</li>
-            <li style="--x:18px;--y:38px;--r:7deg"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Consentement</li>
-            <li style="--x:-14px;--y:-34px;--r:5deg"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Ordonnances</li>
-            <li style="--x:30px;--y:44px;--r:-6deg"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg>Relances</li>
-            <li style="--x:-22px;--y:-40px;--r:8deg"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Reversions</li>
-            <li style="--x:12px;--y:36px;--r:-7deg"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>OPTAM</li>
-          </ul>
-          <div class="thread-rail" aria-hidden="true">
-            <svg viewBox="0 0 600 40" preserveAspectRatio="none" focusable="false"><path d="M0 22H150l5-3 6 4h60l5-2 5 3 5-19 5 30 6-16 5 1h120l6-2 6 3h70l5-2 5 2 5-12 5 20 5-10h106"/></svg>
-            <span class="thread-end"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LE FILM -->
-    <section class="section film on-dark" id="film" aria-labelledby="film-title">
-      <div class="wrap">
-        <div class="film-head">
-          <h2 id="film-title">HONOLYS en deux minutes.</h2>
-          <p>Le film suit un dossier, du favori choisi en consultation au règlement des honoraires. La bande son est musicale, sans voix off. Interfaces illustratives, données fictives.</p>
-        </div>
-        <div class="film-layout">
-          <div class="player" id="player">
-            <video id="film-video" controls playsinline preload="none" poster="assets/video-poster-1280.webp?v=10" width="1920" height="1080" aria-label="Film de présentation HONOLYS, 2 minutes">
-              <source src="assets/honolys-presentation-v10.mp4" type="video/mp4">
-              <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/honolys-presentation-v10.mp4">Ouvrir le film HONOLYS (MP4, 11&nbsp;Mo)</a>.</p>
-            </video>
-            <button class="player-cover" type="button" data-play-film>
-              <img src="assets/video-poster-1280.webp?v=10" alt="" width="1280" height="720" loading="lazy" decoding="async">
-              <span class="player-disc" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-              <span class="player-label"><b>Lire le film</b><span>2&nbsp;minutes, avec le son</span></span>
-            </button>
-            <p class="player-status" id="player-status" role="status"></p>
-          </div>
-          <div class="chapters">
-            <h3 class="chapters-title" id="chapters-title">Chapitres</h3>
-            <ol class="chapter-list" aria-labelledby="chapters-title">
-              <li><button type="button" data-seek="0"><time>0:00</time><span>Trop d’outils</span></button></li>
-              <li><button type="button" data-seek="8"><time>0:08</time><span>Le cockpit du cabinet</span></button></li>
-              <li><button type="button" data-seek="16"><time>0:16</time><span>Un favori, une plage, une date</span></button></li>
-              <li><button type="button" data-seek="32"><time>0:32</time><span>Le lot en un seul bouton</span></button></li>
-              <li><button type="button" data-seek="48"><time>0:48</time><span>Le patient paraphe et signe</span></button></li>
-              <li><button type="button" data-seek="64"><time>1:04</time><span>Le règlement à la sortie</span></button></li>
-              <li><button type="button" data-seek="84"><time>1:24</time><span>Les reversions</span></button></li>
-              <li><button type="button" data-seek="96"><time>1:36</time><span>Les engagements OPTAM-ACO</span></button></li>
-              <li><button type="button" data-seek="108"><time>1:48</time><span>Les données de santé</span></button></li>
-              <li><button type="button" data-seek="116"><time>1:56</time><span>Le cockpit unique de votre cabinet</span></button></li>
-            </ol>
-            <details class="transcript">
-              <summary>Lire les textes affichés dans le film</summary>
-              <ol>
-                <li><b>Trop d’outils pour un seul dossier.</b> Devis, convocation, consentement, ordonnances, relances, impayés, reversions, mutuelles, planning du bloc et OPTAM-ACO s’éparpillent.</li>
-                <li><b>Le cockpit unique de votre cabinet.</b> Trois modules emboîtés autour d’un seul dossier : Honoraires, Programmation et Dossiers.</li>
-                <li><b>Un favori. Une plage libre. La date est fixée.</b> Survolez une journée opératoire et ajoutez le patient : son favori donne l’intervention et la durée, l’heure est proposée à la suite.</li>
-                <li><b>Un favori complet. Un seul bouton.</b> Convocation, devis, consentement, fiche d’information de la société savante et ordonnances partent ensemble. Rien ne part sans votre validation.</li>
-                <li><b>Votre patient lit, paraphe et signe.</b> Chaque page paraphée, le consentement signé, la bonne réception du devis confirmée. Sans code SMS : tout se passe dans son espace, et vous êtes prévenu.</li>
-                <li><b>Vos honoraires, réglés à la sortie.</b> Le jour de la sortie, un SMS porte le lien de règlement : carte en 1, 3 ou 4 fois. Si vous l’autorisez, le patient peut attendre le remboursement de sa mutuelle.</li>
-                <li><b>Vos reversions, rapprochées ligne à ligne.</b> Déposez le bordereau de la clinique : chaque ligne est comparée aux actes codés dans HONOLYS. Les écarts ressortent, la comptabilité s’exporte.</li>
-                <li><b>Vos engagements OPTAM-ACO sous contrôle.</b> Les deux critères de votre contrat, suivis mois après mois. Une alerte avant l’écart, un simulateur pour le combler.</li>
-                <li><b>Pensé pour les données de santé.</b> Hébergement HDS, accès selon le rôle, actions sensibles tracées, et un parcours papier pour les patients sans internet.</li>
-                <li><b>HONOLYS, le cockpit unique de votre cabinet.</b> Demandez une présentation sur honolys.fr. Présentation du projet, développement en cours.</li>
-              </ol>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MUTUELLE ET RÈGLEMENT -->
-    <section class="section mutuelle" id="mutuelle" aria-labelledby="mutuelle-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="mutuelle-title"><span>Un devis ajusté à sa mutuelle.</span> <span>Un règlement à la sortie, ou après son remboursement.</span></h2>
-          <p>Le parcours financier suit la mutuelle du patient, de ses garanties jusqu’au règlement&nbsp;: à la sortie par défaut, ou après le remboursement de sa mutuelle au-delà du seuil que vous fixez. Le patient, le contrat et les montants sont fictifs.</p>
-        </div>
-        <div class="mutuelle-grid">
-          <ol class="assets">
-            <li><span class="asset-num" aria-hidden="true">1</span><span class="asset-text"><b>Les garanties importées</b>Le contrat mutuelle du patient rejoint son dossier&nbsp;: vous connaissez sa prise en charge avant de proposer le devis.</span></li>
-            <li><span class="asset-num" aria-hidden="true">2</span><span class="asset-text"><b>Le dépassement modulé</b>Vous ajustez le dépassement selon son contrat. Le nouveau devis part seul&nbsp;; le patient en confirme la bonne réception avant l’intervention.</span></li>
-            <li><span class="asset-num" aria-hidden="true">3</span><span class="asset-text"><b>Le choix d’attendre sa mutuelle</b>Au-delà du montant que vous fixez, le patient peut cocher «&nbsp;attendre le remboursement de ma mutuelle&nbsp;» avant le devis initial. Sinon, il règle à sa sortie.</span></li>
-            <li><span class="asset-num" aria-hidden="true">4</span><span class="asset-text"><b>L’alerte et la relance</b>Avec l’accord du patient, le remboursement de sa mutuelle est détecté&nbsp;: vous êtes alerté et vous le relancez en un clic.</span></li>
-            <li><span class="asset-num" aria-hidden="true">5</span><span class="asset-text"><b>Le paiement en 1, 3 ou 4&nbsp;fois</b>Le patient règle depuis son espace, en une fois ou en 3 ou 4&nbsp;fois, et valide lui-même son paiement.</span></li>
-          </ol>
-          <div class="demo" data-demo="mutuelle">
-            <div class="mut-tabs" role="tablist" aria-label="Étapes du parcours financier de démonstration">
-              <button role="tab" id="mt-1" aria-controls="mp-1" aria-selected="true" type="button"><span>1</span>Garanties</button>
-              <button role="tab" id="mt-2" aria-controls="mp-2" aria-selected="false" tabindex="-1" type="button"><span>2</span>Dépassement</button>
-              <button role="tab" id="mt-3" aria-controls="mp-3" aria-selected="false" tabindex="-1" type="button"><span>3</span>Remboursement</button>
-              <button role="tab" id="mt-4" aria-controls="mp-4" aria-selected="false" tabindex="-1" type="button"><span>4</span>Paiement</button>
-            </div>
-            <div class="screen screen-lg">
-              <div class="screen-head">
-                <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-umbrella"/></svg></span>
-                <span class="screen-title"><b>Mutuelle et règlement</b><small>Posthectomie, M.&nbsp;Moreau (patient fictif)</small></span>
-                <span class="chip chip-ok" data-mut-chip><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Garanties importées</span>
-              </div>
-              <div class="mut-figures">
-                <span><small>Dépassement</small><b data-mut-dep>150&nbsp;€</b></span>
-                <span><small>Mutuelle (estimation)</small><b data-mut-cover>100&nbsp;€</b></span>
-                <span><small>Reste à charge</small><b data-mut-rac>50&nbsp;€</b></span>
-              </div>
-              <div class="split-bar"><i data-mut-bar style="--w:66.7%"></i></div>
-
-              <div class="mut-panel" id="mp-1" role="tabpanel" aria-labelledby="mt-1" tabindex="0">
-                <p class="mut-step-label">Étape 1&nbsp;: les garanties</p>
-                <div class="contract">
-                  <span class="contract-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
-                  <span class="contract-text"><b>Tableau de garanties déposé par le patient</b><small>Mutuelle fictive, contrat 2026</small></span>
-                  <span class="chip chip-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Importé</span>
-                </div>
-                <dl class="facts mut-facts">
-                  <div><dt>Dépassements en chirurgie</dt><dd>Jusqu’à 100&nbsp;€ par intervention</dd></div>
-                  <div><dt>Dépassement habituel</dt><dd>150&nbsp;€ pour cette intervention</dd></div>
-                </dl>
-                <p class="screen-note"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Estimation fondée sur le contrat importé&nbsp;; le décompte de la mutuelle fait foi.</p>
-              </div>
-
-              <div class="mut-panel" id="mp-2" role="tabpanel" aria-labelledby="mt-2" tabindex="0">
-                <p class="mut-step-label">Étape 2&nbsp;: le dépassement</p>
-                <div class="sim-top">
-                  <label for="mut-range"><b>Dépassement proposé</b><span>Habituel pour cette intervention&nbsp;: 150&nbsp;€</span></label>
-                  <output for="mut-range" id="mut-output">150&nbsp;€</output>
-                </div>
-                <input type="range" id="mut-range" min="50" max="200" step="10" value="150" aria-describedby="mut-sentence">
-                <p class="sim-result" id="mut-sentence">Avec 150&nbsp;€ de dépassement, la mutuelle prend en charge 100&nbsp;€ (estimation) et le reste à charge est de 50&nbsp;€.</p>
-                <div class="mut-actions">
-                  <button class="btn btn-navy btn-sm" type="button" data-mut-fit>Ajuster au contrat</button>
-                  <button class="link-btn" type="button" data-mut-usual><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Dépassement habituel</button>
-                </div>
-                <p class="screen-note"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Le nouveau devis part seul&nbsp;; le patient en confirme la bonne réception avant l’intervention.</p>
-              </div>
-
-              <div class="mut-panel" id="mp-3" role="tabpanel" aria-labelledby="mt-3" tabindex="0">
-                <p class="mut-step-label">Étape 3&nbsp;: le remboursement</p>
-                <p class="screen-note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>M.&nbsp;Moreau a choisi d’attendre le remboursement de sa mutuelle (seuil fixé par le praticien dans cet exemple fictif).</p>
-                <div class="alert-card">
-                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
-                  <span class="alert-text"><b>La mutuelle de M.&nbsp;Moreau a remboursé</b><small data-mut-alert>100&nbsp;€ le jeudi 12 novembre. Règlement attendu&nbsp;: 150&nbsp;€.</small></span>
-                </div>
-                <div class="mut-actions">
-                  <button class="btn btn-navy btn-sm" type="button" data-mut-remind><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Relancer le patient</button>
-                </div>
-                <div class="bubble" data-mut-bubble hidden>
-                  <span class="bubble-from"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Message au patient (courriel et espace patient)</span>
-                  <p data-mut-message>Bonjour M.&nbsp;Moreau, votre mutuelle vous a remboursé 100&nbsp;€. Votre règlement de 150&nbsp;€ est disponible dans votre espace, en une fois ou en 3 ou 4&nbsp;fois.</p>
-                </div>
-              </div>
-
-              <div class="mut-panel" id="mp-4" role="tabpanel" aria-labelledby="mt-4" tabindex="0">
-                <p class="mut-step-label">Étape 4&nbsp;: le paiement</p>
-                <p class="mini-label" id="mut-plan-label">Le patient choisit son échéancier</p>
-                <div class="plans" role="group" aria-labelledby="mut-plan-label">
-                  <button type="button" aria-pressed="false" data-plan="1">1 fois</button>
-                  <button type="button" aria-pressed="true" data-plan="3">3 fois</button>
-                  <button type="button" aria-pressed="false" data-plan="4">4 fois</button>
-                </div>
-                <ol class="schedule" data-schedule>
-                  <li><time>12 nov.</time><span>1re échéance</span><b>50,00&nbsp;€</b></li>
-                  <li><time>12 déc.</time><span>2e échéance</span><b>50,00&nbsp;€</b></li>
-                  <li><time>12 janv.</time><span>3e échéance</span><b>50,00&nbsp;€</b></li>
-                </ol>
-                <p class="screen-note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Le patient valide lui-même son échéancier depuis son espace.</p>
-              </div>
-            </div>
-            <p class="visually-hidden" aria-live="polite" data-live></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNE JOURNÉE -->
-    <section class="section journey" id="journee" aria-labelledby="journee-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="journee-title">Une journée au cabinet, avec HONOLYS.</h2>
-          <p>Cinq moments ordinaires d’une journée de chirurgien. Les patients, les dates et les montants sont fictifs.</p>
-        </div>
-        <div class="day">
-          <div class="day-clock" aria-hidden="true">
-            <span class="clock-time" id="clock-time">8&nbsp;h&nbsp;30</span>
-            <span class="clock-label" id="clock-label">En consultation</span>
-            <span class="clock-rail"><i id="clock-fill"></i></span>
-          </div>
-          <ol class="day-steps">
-            <li class="step" data-time="8&nbsp;h&nbsp;30" data-label="En consultation">
-              <div class="step-text">
-                <p class="step-when"><time datetime="08:30">8&nbsp;h&nbsp;30</time><span>En consultation</span></p>
-                <h3>Un seul bouton, et le lot part chez le patient.</h3>
-                <p>Vous proposez une posthectomie à M.&nbsp;Moreau. Vous choisissez le favori, puis une plage libre du planning opératoire&nbsp;: convocation, devis, consentement, fiche d’information et ordonnances préopératoires partent ensemble, par un seul bouton.</p>
-                <a class="step-link" href="#module-programmation">Voir le module Programmation</a>
-              </div>
-              <figure class="step-figure" role="img" aria-label="Illustration : les pièces du lot de M. Moreau, toutes prêtes, puis le bouton Envoyer le lot au patient.">
-                <div class="screen sc-pieces">
-                  <div class="screen-head"><span class="app-icon"><svg class="icon"><use href="#i-route"/></svg></span><span class="screen-title"><b>Nouveau parcours</b><small>M.&nbsp;Moreau, posthectomie</small></span><span class="code">JHFA009</span></div>
-                  <ul class="pieces">
-                    <li style="--i:0"><svg class="icon"><use href="#i-calendar"/></svg><span>Convocation<small>mardi 27 octobre, 7&nbsp;h&nbsp;30</small></span><span class="chip chip-ok">Prêt</span></li>
-                    <li style="--i:1"><svg class="icon"><use href="#i-euro"/></svg><span>Devis<small>150&nbsp;€ réparti par code CCAM</small></span><span class="chip chip-ok">Prêt</span></li>
-                    <li style="--i:2"><svg class="icon"><use href="#i-pen"/></svg><span>Consentement éclairé<small>à signer dans l’espace patient</small></span><span class="chip chip-ok">Prêt</span></li>
-                    <li style="--i:3"><svg class="icon"><use href="#i-file"/></svg><span>Ordonnances préopératoires<small>signées par votre clic</small></span><span class="chip chip-ok">Prêt</span></li>
-                  </ul>
-                  <div class="screen-foot"><span><svg class="icon"><use href="#i-shield"/></svg>Votre clic valide et signe les ordonnances.</span><span class="fake-btn">Envoyer le lot au patient</span></div>
-                </div>
-              </figure>
-            </li>
-
-            <li class="step" data-time="10&nbsp;h&nbsp;15" data-label="Chez le patient">
-              <div class="step-text">
-                <p class="step-when"><time datetime="10:15">10&nbsp;h&nbsp;15</time><span>Chez le patient</span></p>
-                <h3>M.&nbsp;Moreau lit, paraphe et signe.</h3>
-                <p>Il paraphe chaque page, signe le consentement et confirme la bonne réception du devis, depuis son espace et sans code SMS. Vous êtes prévenu dès la signature, sans l’appeler.</p>
-              </div>
-              <figure class="step-figure" role="img" aria-label="Illustration : l’espace patient de M. Moreau sur téléphone. Devis bien reçu, consentement éclairé signé dans son espace, ordonnances disponibles.">
-                <div class="device sc-phone">
-                  <div class="device-screen">
-                    <div class="device-bar"><span>10:15</span><span class="device-island"></span><span class="device-batt"></span></div>
-                    <div class="device-app"><span class="device-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="18" height="18"></span><b>HONOLYS</b><span>Mon parcours</span></div>
-                    <p class="hp-hello">Bonjour M.&nbsp;Moreau</p>
-                    <p class="hp-sub">Votre intervention se prépare.</p>
-                    <div class="convoc"><small>Convocation</small><b>Mardi 27 octobre</b><span>Arrivée à 7&nbsp;h&nbsp;30</span><em>À jeun strict</em></div>
-                    <ul class="phone-list">
-                      <li style="--i:0"><span>Devis<small>Bien reçu</small></span><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></li>
-                      <li style="--i:1"><span>Consentement éclairé<small>Signé, pages paraphées</small></span><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></li>
-                      <li style="--i:2"><span>Ordonnances préopératoires<small>Disponibles</small></span><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></li>
-                    </ul>
-                  </div>
-                </div>
-              </figure>
-            </li>
-
-            <li class="step" data-time="12&nbsp;h&nbsp;30" data-label="Au secrétariat">
-              <div class="step-text">
-                <p class="step-when"><time datetime="12:30">12&nbsp;h&nbsp;30</time><span>Au secrétariat</span></p>
-                <h3>Le secrétariat voit ce qui manque.</h3>
-                <p>Intervention à programmer à la clinique, consentement à signer, lien de règlement non ouvert&nbsp;: chaque dossier affiche sa prochaine action. Le secrétariat programme, relance au bon moment et ne modifie jamais le contenu médical.</p>
-                <a class="step-link" href="#module-secretariat">Voir le secrétariat pour plusieurs praticiens</a>
-              </div>
-              <figure class="step-figure" role="img" aria-label="Illustration : la liste des dossiers de la semaine vue par le secrétariat. Un dossier prêt, un consentement à signer, une intervention programmée à la clinique.">
-                <div class="screen sc-secretariat">
-                  <div class="screen-head"><span class="app-icon"><svg class="icon"><use href="#i-people"/></svg></span><span class="screen-title"><b>Dossiers de la semaine</b><small>Vue secrétariat</small></span></div>
-                  <ul class="rows">
-                    <li><span class="avatar">JM</span><span class="row-main"><b>M.&nbsp;Moreau</b><small>Posthectomie, mardi 27 oct.</small></span><span class="chip chip-ok">Prêt</span></li>
-                    <li><span class="avatar">CG</span><span class="row-main"><b>Mme&nbsp;Garnier</b><small>Consentement à signer</small></span><span class="chip chip-warn">À compléter</span></li>
-                    <li class="row-remind"><span class="avatar">PD</span><span class="row-main"><b>M.&nbsp;Dubois</b><small>À programmer à la clinique</small></span><span class="swap swap-remind"><span class="chip chip-soft">À programmer</span><span class="chip chip-ok"><svg class="icon"><use href="#i-check"/></svg>Programmé</span></span></li>
-                  </ul>
-                  <p class="screen-note"><svg class="icon"><use href="#i-lock"/></svg>Contenu médical réservé au praticien</p>
-                </div>
-              </figure>
-            </li>
-
-            <li class="step" data-time="14&nbsp;h&nbsp;00" data-label="Au bloc">
-              <div class="step-text">
-                <p class="step-when"><time datetime="14:00">14&nbsp;h&nbsp;00</time><span>Au bloc</span></p>
-                <h3>La répartition par code CCAM, prête pour le codage.</h3>
-                <p>Les interventions du jour affichent la répartition de vos honoraires par code CCAM. Vous la reportez dans le logiciel de l’établissement, puis vous marquez l’intervention codée.</p>
-              </div>
-              <figure class="step-figure" role="img" aria-label="Illustration : les interventions du jour. La posthectomie, code JHFA009, dépassement de 150 euros, passe de À coder à Codé.">
-                <div class="screen sc-bloc">
-                  <div class="screen-head"><span class="app-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="screen-title"><b>Interventions du jour</b><small>Mardi 27 octobre</small></span></div>
-                  <div class="bloc-row is-main">
-                    <span class="row-main"><b>Posthectomie</b><small>M.&nbsp;Moreau, 8&nbsp;h&nbsp;00</small></span>
-                    <span class="ccam"><span class="code">JHFA009</span>150&nbsp;€</span>
-                    <span class="swap swap-code"><span class="chip chip-line">À coder</span><span class="chip chip-ok"><svg class="icon"><use href="#i-check"/></svg>Codé</span></span>
-                  </div>
-                  <div class="bloc-row"><span class="row-main"><b>Cystoscopie</b><small>Mme&nbsp;Garnier, 10&nbsp;h&nbsp;30</small></span><span class="ccam muted">Sans dépassement</span><span class="chip chip-ok"><svg class="icon"><use href="#i-check"/></svg>Codé</span></div>
-                  <div class="bloc-row"><span class="row-main"><b>Urétéroscopie</b><small>M.&nbsp;Dubois, 14&nbsp;h&nbsp;00</small></span><span class="ccam muted">Répartition prête</span><span class="chip chip-line">À coder</span></div>
-                </div>
-              </figure>
-            </li>
-
-            <li class="step" data-time="18&nbsp;h&nbsp;30" data-label="En fin de journée">
-              <div class="step-text">
-                <p class="step-when"><time datetime="18:30">18&nbsp;h&nbsp;30</time><span>En fin de journée</span></p>
-                <h3>Reversions rapprochées, engagements suivis.</h3>
-                <p>Vous déposez le bordereau de reversion de la clinique&nbsp;: chaque ligne est rapprochée des actes codés dans HONOLYS ou importés de votre logiciel, et les écarts sont signalés. Un tableau montre les mois reçus ou manquants, avec un rappel chaque mois, et la comptabilité s’exporte pour votre expert-comptable.</p>
-                <a class="step-link" href="#module-honoraires">Voir le module Honoraires</a>
-              </div>
-              <figure class="step-figure" role="img" aria-label="Illustration : le bordereau de reversion de septembre. Cinq lignes conformes et un écart de 120 euros signalé sur des biopsies de prostate.">
-                <div class="screen sc-reversion">
-                  <div class="screen-head"><span class="app-icon"><svg class="icon"><use href="#i-list"/></svg></span><span class="screen-title"><b>Bordereau de reversion</b><small>Septembre 2026</small></span></div>
-                  <table class="mini-table">
-                    <thead><tr><th scope="col">Date</th><th scope="col">Intervention</th><th scope="col">Montant</th><th scope="col"><span class="visually-hidden">Contrôle</span></th></tr></thead>
-                    <tbody>
-                      <tr style="--i:0"><td>02/09</td><td>Posthectomie</td><td>150,00&nbsp;€</td><td><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></td></tr>
-                      <tr style="--i:1"><td>08/09</td><td>Vasectomie</td><td>200,00&nbsp;€</td><td><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></td></tr>
-                      <tr style="--i:2"><td>10/09</td><td>Urétéroscopie</td><td>350,00&nbsp;€</td><td><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></td></tr>
-                      <tr style="--i:3" class="is-gap"><td>17/09</td><td>Biopsies de prostate</td><td>60,00&nbsp;€</td><td><span class="chip chip-warn">Écart 120&nbsp;€</span></td></tr>
-                      <tr style="--i:4"><td>22/09</td><td>Posthectomie</td><td>150,00&nbsp;€</td><td><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></td></tr>
-                      <tr style="--i:5"><td>24/09</td><td>Cystoscopie</td><td>80,00&nbsp;€</td><td><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span></td></tr>
-                    </tbody>
-                  </table>
-                  <div class="screen-foot"><span class="chip chip-ok">5 lignes conformes</span><span class="chip chip-warn"><svg class="icon"><use href="#i-alert"/></svg>1 écart signalé</span></div>
-                </div>
-              </figure>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- APPLICATION DE BUREAU : DU PLANNING AU DOSSIER RÉGLÉ (animation illustrative) -->
-    <section class="section desk-flow on-dark" id="application-bureau" aria-labelledby="desk-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="desk-title">Du planning de la semaine au dossier réglé.</h2>
-          <p>Le praticien programme depuis son planning opératoire, le secrétariat suit chaque lot et relance, le patient signe puis règle à la sortie. Un seul dossier, sans ressaisie.</p>
-        </div>
-      </div>
-      <div class="desk-frame">
-        <iframe src="parcours-bureau.html?v=20261129-mouvement" title="Animation, données fictives : de la programmation sur le planning opératoire à la signature et au règlement par le patient" loading="lazy" width="1920" height="750"></iframe>
-      </div>
-      <div class="wrap">
-        <ol class="desk-steps">
-          <li><b>Le praticien programme</b>Sur une plage du bloc de son planning de la semaine, il choisit le patient, l’intervention favorite et l’heure&nbsp;: le lot de documents part en un clic.</li>
-          <li><b>Le secrétariat suit et relance</b>Pour un ou plusieurs praticiens, il voit l’état de chaque lot, reçoit l’alerte à J-4 et relance le patient par e-mail.</li>
-          <li><b>Le patient signe, puis règle</b>Il paraphe et signe depuis son espace, puis règle à la sortie par lien SMS. Le praticien et le secrétariat sont prévenus.</li>
-        </ol>
-        <p class="desk-note"><span>Animation illustrative, données fictives.</span><button class="desk-pause" type="button" id="desk-pause" aria-pressed="false" aria-controls="application-bureau">Mettre l’animation en pause</button><a href="parcours-bureau.html" target="_blank" rel="noopener">Voir l’animation en grand<span class="visually-hidden">, nouvel onglet</span></a></p>
-      </div>
-    </section>
-
-    <!-- MODULES -->
-    <section class="section modules" id="modules" aria-labelledby="modules-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="modules-title">Trois modules, un seul dossier.</h2>
-          <p>Commencez par Honoraires, ajoutez la Programmation, puis les Dossiers&nbsp;: chaque module reprend tout le précédent, et ce qui est saisi une fois sert partout. Choisissez un module pour voir ce qu’il comprend et le manipuler, avec des données fictives.</p>
-        </div>
-
-        <div class="mod-picker" id="module-tabs" role="tablist" aria-label="Modules HONOLYS">
-          <button class="mod-card" role="tab" id="tab-honoraires" aria-controls="module-honoraires" aria-selected="true" aria-labelledby="mod-1-kicker mod-1-name" aria-describedby="mod-1-pitch" type="button">
-            <span class="mod-top"><span class="mod-num" aria-hidden="true">1</span><span class="mod-kicker" id="mod-1-kicker">Module 1</span><span class="mod-tag">Le socle</span></span>
-            <span class="mod-name" id="mod-1-name"><svg class="icon" aria-hidden="true"><use href="#i-euro"/></svg>Honoraires</span>
-            <span class="mod-pitch" id="mod-1-pitch">Du devis au règlement, avec les reversions et le suivi OPTAM-ACO.</span>
-            <span class="mod-layers" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-          </button>
-          <button class="mod-card" role="tab" id="tab-programmation" aria-controls="module-programmation" aria-selected="false" aria-labelledby="mod-2-kicker mod-2-name" aria-describedby="mod-2-pitch" tabindex="-1" type="button">
-            <span class="mod-top"><span class="mod-num" aria-hidden="true">2</span><span class="mod-kicker" id="mod-2-kicker">Module 2</span></span>
-            <span class="mod-name" id="mod-2-name"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Programmation</span>
-            <span class="mod-pitch" id="mod-2-pitch">Honoraires, plus la programmation de l’intervention&nbsp;: le lot de documents part en un seul bouton et se signe dans l’espace patient.</span>
-            <span class="mod-layers" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
-          </button>
-          <button class="mod-card" role="tab" id="tab-dossier" aria-controls="module-dossier" aria-selected="false" aria-labelledby="mod-3-kicker mod-3-name" aria-describedby="mod-3-pitch" tabindex="-1" type="button">
-            <span class="mod-top"><span class="mod-num" aria-hidden="true">3</span><span class="mod-kicker" id="mod-3-kicker">Module 3</span></span>
-            <span class="mod-name" id="mod-3-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Dossiers</span>
-            <span class="mod-pitch" id="mod-3-pitch">Programmation, plus le dossier médical&nbsp;: consultation, dictée, résultats et comptes rendus.</span>
-            <span class="mod-layers" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>
-          </button>
-        </div>
-
-        <!-- Module 1 : Honoraires -->
-        <div class="panel" id="module-honoraires" role="tabpanel" aria-labelledby="tab-honoraires" tabindex="0">
-          <div class="panel-copy">
-            <p class="panel-kicker"><span aria-hidden="true">1</span>Module Honoraires</p>
-            <h3>Du devis au règlement, chaque étape suivie.</h3>
-            <p>Le devis est clair pour le patient, le règlement arrive à sa sortie, et vous savez à tout instant où en est chaque dossier. Vos engagements OPTAM-ACO sont suivis tout au long de l’année.</p>
-            <div class="feature-groups">
-              <div class="feature-group">
-                <h4>Avant l’intervention</h4>
-                <ul class="ticks">
-                  <li>Favoris d’interventions rangés de A à Z, avec leurs codes CCAM et votre dépassement habituel</li>
-                  <li>Dépassement réparti sur les codes CCAM, avec l’estimation de la mutuelle</li>
-                  <li>Contrat mutuelle importé, dépassement modulé&nbsp;: seul le nouveau devis repart</li>
-                  <li>Bonne réception du devis confirmée par le patient dans son espace</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>À la sortie</h4>
-                <ul class="ticks">
-                  <li>Lien de règlement par SMS le jour de la sortie, en 1, 3 ou 4&nbsp;fois</li>
-                  <li>Au-delà de votre seuil, le patient peut attendre le remboursement de sa mutuelle&nbsp;; vous êtes alerté à son arrivée</li>
-                  <li>Caution facultative, carte enregistrée sans débit</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Ensuite</h4>
-                <ul class="ticks">
-                  <li>Import des reversions&nbsp;: bordereaux rapprochés des actes codés, mois reçus ou manquants, rappel mensuel</li>
-                  <li>Comptabilité et export des recettes pour votre expert-comptable</li>
-                  <li>Suivi OPTAM-ACO pour les signataires, avec alertes et simulateur</li>
-                  <li>Impayés&nbsp;: rappel à 30&nbsp;jours puis mise en demeure à 60&nbsp;jours, par courriel et SMS</li>
-                </ul>
-              </div>
-            </div>
-            <p class="panel-links"><a href="honoraires-medicaux.html">Créer un devis d’honoraires à partir des actes CCAM →</a><a href="optam-aco.html">Suivre ses engagements OPTAM et OPTAM-ACO →</a></p>
-          </div>
-          <div class="demo-zone">
-            <div class="demo-switch" role="group" aria-label="Démonstrations du module Honoraires">
-              <button type="button" aria-pressed="true" aria-controls="demo-fees" data-show="demo-fees"><svg class="icon" aria-hidden="true"><use href="#i-euro"/></svg>Devis et règlement</button>
-              <button type="button" aria-pressed="false" aria-controls="module-optam" data-show="module-optam"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Suivi OPTAM-ACO</button>
-            </div>
-            <div class="demo" id="demo-fees" data-demo="fees" data-subdemo>
-              <p class="try try-inline">Faites avancer le dossier avec les étapes ci-dessous.</p>
-              <div class="stepper" role="group" aria-label="Étape du dossier de démonstration">
-                <button type="button" aria-pressed="true" data-fee-step="0"><span>1</span>Devis envoyé</button>
-                <button type="button" aria-pressed="false" data-fee-step="1"><span>2</span>Bien reçu</button>
-                <button type="button" aria-pressed="false" data-fee-step="2"><span>3</span>Sortie</button>
-                <button type="button" aria-pressed="false" data-fee-step="3"><span>4</span>Réglé</button>
-              </div>
-              <div class="screen screen-lg" data-fee-screen data-step="0">
-                <div class="screen-head">
-                  <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-euro"/></svg></span>
-                  <span class="screen-title"><b>Honoraires</b><small>Posthectomie, M.&nbsp;Moreau (patient fictif)</small></span>
-                  <span class="chip chip-soft" data-fee-status>Devis envoyé</span>
-                </div>
-                <div class="fee-amount"><span>Dépassement d’honoraires</span><strong>150&nbsp;€</strong></div>
-                <div class="split-bar"><i style="--w:66.7%"></i></div>
-                <div class="split-legend"><span><i class="dot dot-teal"></i>Mutuelle (estimation) <b>100&nbsp;€</b></span><span><i class="dot dot-rail"></i>Reste à charge <b>50&nbsp;€</b></span></div>
-                <p class="ccam-line"><span class="code">JHFA009</span>150&nbsp;€ portés sur le code CCAM de l’intervention</p>
-                <ol class="fee-timeline">
-                  <li data-at="0"><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Devis envoyé au patient</span><time>2&nbsp;oct.</time></li>
-                  <li data-at="1"><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Devis bien reçu, caution enregistrée sans débit</span><time>3&nbsp;oct.</time></li>
-                  <li data-at="2"><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Sortie confirmée, lien de règlement envoyé par SMS</span><time>27&nbsp;oct.</time></li>
-                  <li data-at="3"><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Réglé à la sortie, par carte</span><time>27&nbsp;oct.</time></li>
-                </ol>
-                <div class="bubble"><span class="bubble-from"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg>Message au patient</span><p data-fee-message>Bonjour M.&nbsp;Moreau, votre devis est disponible dans votre espace patient.</p></div>
-              </div>
-              <p class="visually-hidden" aria-live="polite" data-live></p>
-            </div>
-            <div class="demo" id="module-optam" data-demo="optam" data-subdemo tabindex="-1">
-              <p class="try try-inline">Faites glisser le simulateur pour voir l’effet sur vos indicateurs.</p>
-              <div class="screen screen-lg">
-                <div class="screen-head">
-                  <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
-                  <span class="screen-title"><b>Mes engagements OPTAM-ACO</b><small>Année 2026, contrat fictif</small></span>
-                  <span class="chip chip-soft">2026</span>
-                </div>
-                <div class="gauge">
-                  <div class="gauge-top"><span><b>Taux de dépassement</b><small>Plafond de votre contrat&nbsp;: 70&nbsp;%</small></span><strong data-td>58,0&nbsp;%</strong></div>
-                  <div class="gauge-rail"><i class="gauge-fill" data-td-fill style="--v:58%"></i><i class="gauge-mark" style="--m:70%"></i></div>
-                  <div class="gauge-scale"><span>0</span><span>100&nbsp;%</span></div>
-                  <span class="chip chip-ok" data-td-status><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dans l’objectif</span>
-                </div>
-                <div class="gauge">
-                  <div class="gauge-top"><span><b>Part d’activité à tarif opposable</b><small>Engagement de votre contrat&nbsp;: 25&nbsp;%</small></span><strong data-to>22,0&nbsp;%</strong></div>
-                  <div class="gauge-rail"><i class="gauge-fill" data-to-fill style="--v:44%"></i><i class="gauge-mark" style="--m:50%"></i></div>
-                  <div class="gauge-scale"><span>0</span><span>50&nbsp;%</span></div>
-                  <span class="chip chip-warn" data-to-status><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Sous l’engagement de 3,0&nbsp;points</span>
-                </div>
-                <div class="simulator">
-                  <div class="sim-top">
-                    <label for="sim-range"><b>Simulateur</b><span>Actes au tarif opposable d’ici décembre</span></label>
-                    <output for="sim-range" id="sim-output">+0&nbsp;acte</output>
-                  </div>
-                  <input type="range" id="sim-range" min="0" max="30" step="1" value="0" aria-describedby="sim-result">
-                  <p class="sim-result" id="sim-result" aria-live="polite">Sans acte supplémentaire, la part projetée reste à 22,0&nbsp;%.</p>
-                </div>
-                <p class="screen-note">Calcul simplifié, données fictives. Les chiffres de l’Assurance Maladie font foi.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Module 2 : Programmation -->
-        <div class="panel" id="module-programmation" role="tabpanel" aria-labelledby="tab-programmation" tabindex="0">
-          <div class="panel-copy">
-            <p class="panel-kicker"><span aria-hidden="true">2</span>Module Programmation</p>
-            <h3>L’intervention programmée, le lot envoyé d’un seul bouton.</h3>
-            <p>Tout le module Honoraires, plus la programmation de l’intervention. Votre favori prépare toutes les pièces du lot&nbsp;; vous l’envoyez d’un clic, et le patient lit, paraphe, signe et retrouve tout dans son espace.</p>
-            <div class="feature-groups">
-              <div class="feature-group">
-                <h4>La programmation et le lot</h4>
-                <ul class="ticks">
-                  <li>Date et heure fixées sur une plage de votre planning, convocation prête avec le lieu, l’heure et les consignes de jeûne</li>
-                  <li>Convocation, devis, consentement éclairé, fiche d’information et ordonnances préopératoires, prêts dans le favori</li>
-                  <li>Un seul bouton, «&nbsp;Envoyer le lot au patient&nbsp;», avec le lien de rendez-vous d’anesthésie</li>
-                  <li>Fiches d’information des sociétés savantes de chaque spécialité, ou votre propre fiche</li>
-                  <li>Ordonnances ALD bizone, sur votre papier à en-tête en PDF ou Word</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Côté patient</h4>
-                <ul class="ticks">
-                  <li>Chaque page paraphée et le consentement signé dans son espace, sans code SMS</li>
-                  <li>Après le règlement&nbsp;: facture, ordonnances postopératoires et lien de consultation</li>
-                  <li>Messagerie avec le cabinet&nbsp;: réponse automatique, et le médical va directement au praticien</li>
-                  <li>Un parcours papier pour les patients sans internet&nbsp;: lot imprimé, signé à la main, puis numérisé</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Pour le cabinet</h4>
-                <ul class="ticks">
-                  <li>Vous et le secrétariat êtes prévenus dès la signature</li>
-                  <li>Import de votre patientèle depuis votre logiciel habituel</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="demo-zone">
-            <div class="demo demo-duo" data-demo="parcours">
-              <p class="try try-inline">Envoyez le lot, puis simulez la signature du patient.</p>
-              <div class="screen" data-parcours-screen data-state="draft">
-                <div class="screen-head">
-                  <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-                  <span class="screen-title"><b>Nouvelle programmation</b><small>M.&nbsp;Moreau, patient fictif</small></span>
-                </div>
-                <p class="mini-label">Vos favoris · Urologie</p>
-                <div class="favs"><span class="fav is-on"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Posthectomie</span><span class="fav"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Vasectomie</span><span class="fav"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Cystoscopie</span></div>
-                <div class="act-line"><b>Posthectomie</b><span class="code">JHFA009</span><span class="act-fee"><small>Dépassement habituel</small>150&nbsp;€</span></div>
-                <p class="mini-label">Lot de documents</p>
-                <ul class="pieces">
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Convocation<small>mardi 27 octobre, 7&nbsp;h&nbsp;30</small></span><span class="chip chip-ok" data-piece-state="convocation">Prête</span></li>
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-euro"/></svg><span>Devis<small>150&nbsp;€ réparti par code CCAM</small></span><span class="chip chip-ok" data-piece-state="devis">Prêt</span></li>
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span>Consentement éclairé<small>à signer dans l’espace patient</small></span><span class="chip chip-ok" data-piece-state="consentement">Prêt</span></li>
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Ordonnances préopératoires<small>signées par votre clic</small></span><span class="chip chip-line" data-piece-state="ordo">À valider</span></li>
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Ordonnances postopératoires<small>déposées après le règlement</small></span><span class="chip chip-line" data-piece-state="postop">À valider</span></li>
-                  <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Fiche d’information<small>de la société savante</small></span><span class="chip chip-ok" data-piece-state="fiche">Prête</span></li>
-                </ul>
-                <div class="screen-foot">
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Votre clic valide et signe les ordonnances.</span>
-                  <button class="btn btn-navy btn-sm" type="button" data-parcours-propose>Envoyer le lot au patient</button>
-                </div>
-              </div>
-              <div class="device device-demo" data-parcours-phone data-state="empty">
-                <div class="device-screen">
-                  <div class="device-bar"><span>9:41</span><span class="device-island"></span><span class="device-batt"></span></div>
-                  <div class="device-app"><span class="device-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="18" height="18"></span><b>HONOLYS</b><span>Mon parcours</span></div>
-                  <p class="phone-empty" data-phone-empty>Rien n’a encore été envoyé à M.&nbsp;Moreau.</p>
-                  <div class="phone-content" data-phone-content hidden>
-                    <p class="hp-hello">Bonjour M.&nbsp;Moreau</p>
-                    <p class="hp-sub">Votre intervention se prépare.</p>
-                    <div class="convoc"><small>Convocation</small><b>Mardi 27 octobre</b><span>Arrivée à 7&nbsp;h&nbsp;30</span><em>À jeun strict</em></div>
-                    <ul class="phone-list">
-                      <li><span>Devis<small data-phone-state="devis">Réception à confirmer</small></span><span class="tick" data-phone-tick="devis"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li>
-                      <li><span>Consentement éclairé<small data-phone-state="consent">À signer</small></span><span class="tick" data-phone-tick="consent"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li>
-                      <li><span>Ordonnances préopératoires<small>Disponibles</small></span><span class="tick is-on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li>
-                      <li><span>Rendez-vous d’anesthésie<small>Lien transmis</small></span><span class="tick is-on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li>
-                    </ul>
-                    <button class="phone-btn" type="button" data-parcours-sign>Parapher et signer <span>(simulation patient)</span></button>
-                  </div>
-                </div>
-              </div>
-              <div class="demo-actions"><button class="link-btn" type="button" data-parcours-reset><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Recommencer</button></div>
-              <p class="visually-hidden" aria-live="polite" data-live></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Module 3 : Dossiers -->
-        <div class="panel" id="module-dossier" role="tabpanel" aria-labelledby="tab-dossier" tabindex="0">
-          <div class="panel-copy">
-            <p class="panel-kicker"><span aria-hidden="true">3</span>Module Dossiers <em class="chip chip-soft">En préparation</em></p>
-            <h3>L’essentiel du patient, au même endroit.</h3>
-            <p>Tout le module Programmation, plus le dossier médical. Consultations, comptes rendus, examens et chronologie sont réunis autour du patient&nbsp;; ce qu’il envoie arrive dans son dossier, et vous le validez. Ce module est en préparation.</p>
-            <div class="feature-groups">
-              <div class="feature-group">
-                <h4>En consultation</h4>
-                <ul class="ticks">
-                  <li>À l’ouverture du dossier, le résumé des consultations et des derniers résultats</li>
-                  <li>Consultation sur votre en-tête et dictée vocale des comptes rendus, traitée dans l’hébergement de santé</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Les échanges</h4>
-                <ul class="ticks">
-                  <li>Comptes rendus adressés au médecin traitant par messagerie sécurisée de santé et versés au DMP</li>
-                  <li>Résultats de biologie, d’histologie et d’imagerie rattachés au bon patient par l’INS</li>
-                  <li>Planning, comptes rendus opératoires et cotations CCAM échangés avec le logiciel de l’établissement</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Le suivi</h4>
-                <ul class="ticks">
-                  <li>Examens envoyés par le patient, classés après votre validation</li>
-                  <li>Chronologie, de la consultation au suivi postopératoire, et rappels de surveillance</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="demo-zone">
-            <div class="demo" data-demo="dossier">
-              <p class="try try-inline">Validez le document reçu, puis parcourez le dossier.</p>
-              <div class="screen screen-lg">
-                <div class="screen-head">
-                  <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
-                  <span class="screen-title"><b>Dossier de M.&nbsp;Moreau</b><small>Patient fictif</small></span>
-                </div>
-                <div class="inbox" data-inbox>
-                  <span class="inbox-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
-                  <span class="inbox-text"><b>Nouveau document envoyé par le patient</b><small>Bilan biologique préopératoire, reçu à 9&nbsp;h&nbsp;12</small></span>
-                  <button class="btn btn-navy btn-sm" type="button" data-validate-doc>Valider et classer</button>
-                </div>
-                <div class="subtabs" role="tablist" aria-label="Sections du dossier de démonstration">
-                  <button role="tab" id="dm-tab-1" aria-controls="dm-panel-1" aria-selected="true" type="button">Synthèse</button>
-                  <button role="tab" id="dm-tab-2" aria-controls="dm-panel-2" aria-selected="false" tabindex="-1" type="button">Documents</button>
-                  <button role="tab" id="dm-tab-3" aria-controls="dm-panel-3" aria-selected="false" tabindex="-1" type="button">Chronologie</button>
-                </div>
-                <div class="subpanel" id="dm-panel-1" role="tabpanel" aria-labelledby="dm-tab-1">
-                  <dl class="facts">
-                    <div><dt>Indication</dt><dd>Posthectomie</dd></div>
-                    <div><dt>Intervention</dt><dd>Mardi 27 octobre, 8&nbsp;h&nbsp;00</dd></div>
-                    <div><dt>Allergies</dt><dd>Aucune connue</dd></div>
-                    <div><dt>Traitement en cours</dt><dd>Aucun</dd></div>
-                  </dl>
-                </div>
-                <div class="subpanel" id="dm-panel-2" role="tabpanel" aria-labelledby="dm-tab-2" hidden>
-                  <ul class="doc-list" data-doc-list>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Compte rendu de consultation<small>2 octobre</small></span><span class="chip chip-ok">Validé</span></li>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span>Consentement éclairé<small>Signé dans l’espace patient le 3 octobre</small></span><span class="chip chip-ok">Signé</span></li>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Ordonnances préopératoires<small>3 octobre</small></span><span class="chip chip-ok">Signées</span></li>
-                  </ul>
-                </div>
-                <div class="subpanel" id="dm-panel-3" role="tabpanel" aria-labelledby="dm-tab-3" hidden>
-                  <ol class="chrono">
-                    <li><time>2 oct.</time><span>Consultation et indication opératoire</span></li>
-                    <li><time>3 oct.</time><span>Devis bien reçu, consentement signé</span></li>
-                    <li><time>27 oct.</time><span>Intervention, sortie le jour même</span></li>
-                    <li><time>10 nov.</time><span>Consultation postopératoire</span></li>
-                  </ol>
-                </div>
-                <p class="screen-note">Chaque document médical est validé par le praticien avant d’être classé.</p>
-              </div>
-              <p class="visually-hidden" aria-live="polite" data-live></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dans les trois modules : secrétariat et planning -->
-        <div class="shared" id="module-secretariat" role="region" aria-labelledby="shared-title">
-          <div class="shared-copy">
-            <p class="panel-kicker panel-kicker-all"><span aria-hidden="true">1&nbsp;2&nbsp;3</span>Dans les trois modules</p>
-            <h3 id="shared-title">Un secrétariat pour plusieurs praticiens.</h3>
-            <p>Quel que soit le module, une secrétaire accompagne plusieurs praticiens depuis un seul espace&nbsp;: chaque dossier indique son praticien, et chacun garde la décision et le contenu médical. Le planning opératoire organise les journées de chaque praticien.</p>
-            <div class="feature-groups">
-              <div class="feature-group">
-                <h4>Le secrétariat multipraticien</h4>
-                <ul class="ticks">
-                  <li>Tous les praticiens accompagnés dans un seul espace, avec un filtre par praticien</li>
-                  <li>Chaque praticien rattache à son compte une ou plusieurs secrétaires</li>
-                  <li>Interventions à programmer à la clinique, classées par praticien, avec l’intitulé, le côté, l’heure de convocation et le dépassement</li>
-                  <li>Pièces manquantes et prochaine action de chaque dossier, en un regard</li>
-                  <li>Relances au patient en un clic, par courriel et dans son espace</li>
-                  <li>Messageries Secrétariat et Patient, sans accès au contenu médical</li>
-                </ul>
-              </div>
-              <div class="feature-group">
-                <h4>Le planning opératoire</h4>
-                <ul class="ticks">
-                  <li>Journées opératoires de chaque praticien, colorées du vert au rouge selon leur remplissage</li>
-                  <li>Un clic sur une plage pour programmer un patient, sans quitter le planning</li>
-                  <li>Durée opératoire et 20&nbsp;minutes entre deux interventions prises en compte</li>
-                  <li>Une intervention reportée rouvre le planning pour choisir la nouvelle date</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="demo-zone">
-            <div class="demo" data-demo="secretariat">
-              <p class="try try-inline">Choisissez un praticien, filtrez ses dossiers, puis relancez un patient.</p>
-              <div class="screen screen-lg">
-                <div class="screen-head">
-                  <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg></span>
-                  <span class="screen-title"><b>Dossiers du secrétariat</b><small>3 praticiens, semaine du 26 octobre, données fictives</small></span>
-                </div>
-                <div class="filters filters-doc" role="group" aria-label="Praticien">
-                  <button type="button" aria-pressed="true" data-doc-filter="all">Tous les praticiens <span>6</span></button>
-                  <button type="button" aria-pressed="false" data-doc-filter="martin"><i class="doc-dot doc-a" aria-hidden="true"></i>Dr&nbsp;Martin <span>3</span></button>
-                  <button type="button" aria-pressed="false" data-doc-filter="lambert"><i class="doc-dot doc-b" aria-hidden="true"></i>Dr&nbsp;Lambert <span>2</span></button>
-                  <button type="button" aria-pressed="false" data-doc-filter="costa"><i class="doc-dot doc-c" aria-hidden="true"></i>Dr&nbsp;Costa <span>1</span></button>
-                </div>
-                <div class="filters" role="group" aria-label="Filtrer les dossiers">
-                  <button type="button" aria-pressed="true" data-filter="all">Tous <span>6</span></button>
-                  <button type="button" aria-pressed="false" data-filter="todo">À compléter <span>2</span></button>
-                  <button type="button" aria-pressed="false" data-filter="remind">À relancer <span>2</span></button>
-                  <button type="button" aria-pressed="false" data-filter="ready">Prêts <span>2</span></button>
-                </div>
-                <ul class="rows dossier-rows" data-dossiers>
-                  <li data-status="ready" data-doc="martin"><span class="avatar">JM</span><span class="row-main"><b>M.&nbsp;Moreau<span class="doc-tag doc-a">Dr&nbsp;Martin</span></b><small>Posthectomie, mardi 27 oct.</small></span><span class="row-next">Convocation envoyée</span><span class="chip chip-ok">Prêt</span></li>
-                  <li data-status="todo" data-doc="lambert"><span class="avatar">CG</span><span class="row-main"><b>Mme&nbsp;Garnier<span class="doc-tag doc-b">Dr&nbsp;Lambert</span></b><small>Cystoscopie, mercredi 28 oct.</small></span><span class="row-next">Consentement à signer</span><span class="chip chip-warn">À compléter</span></li>
-                  <li data-status="remind" data-doc="martin"><span class="avatar">PD</span><span class="row-main"><b>M.&nbsp;Dubois<span class="doc-tag doc-a">Dr&nbsp;Martin</span></b><small>Urétéroscopie, jeudi 29 oct.</small></span><span class="row-next">Bonne réception du devis en attente depuis 5 jours</span><button class="chip-btn" type="button" data-remind="M. Dubois"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg>Relancer</button></li>
-                  <li data-status="todo" data-doc="costa"><span class="avatar">AR</span><span class="row-main"><b>M.&nbsp;Roux<span class="doc-tag doc-c">Dr&nbsp;Costa</span></b><small>Biopsies de prostate, vendredi 30 oct.</small></span><span class="row-next"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Ordonnance à valider par le praticien</span><span class="chip chip-warn">À compléter</span></li>
-                  <li data-status="remind" data-doc="lambert"><span class="avatar">SL</span><span class="row-main"><b>Mme&nbsp;Laurent<span class="doc-tag doc-b">Dr&nbsp;Lambert</span></b><small>Urétéroscopie, lundi 2 nov.</small></span><span class="row-next">Lien de règlement non ouvert</span><button class="chip-btn" type="button" data-remind="Mme Laurent"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg>Relancer</button></li>
-                  <li data-status="ready" data-doc="martin"><span class="avatar">TP</span><span class="row-main"><b>M.&nbsp;Petit<span class="doc-tag doc-a">Dr&nbsp;Martin</span></b><small>Vasectomie, mardi 3 nov.</small></span><span class="row-next">Programmé à la clinique</span><span class="chip chip-ok">Prêt</span></li>
-                </ul>
-                <p class="screen-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Le contenu médical reste réservé au praticien.</p>
-              </div>
-              <p class="visually-hidden" aria-live="polite" data-live></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Comparatif -->
-        <div class="compare" id="comparer-modules">
-          <div class="compare-head">
-            <h3 id="compare-title">Ce que comprend chaque module.</h3>
-            <p>Chaque module reprend tout le précédent. Le périmètre et la disponibilité de chaque fonction sont précisés lors de la présentation.</p>
-          </div>
-          <table class="compare-table" data-compare data-active="1" aria-labelledby="compare-title">
-            <thead>
-              <tr>
-                <th scope="col"><span class="visually-hidden">Fonction</span></th>
-                <th scope="col"><span class="cmp-num" aria-hidden="true">1</span><span class="cmp-name">Honoraires</span></th>
-                <th scope="col"><span class="cmp-num" aria-hidden="true">2</span><span class="cmp-name">Programmation</span></th>
-                <th scope="col"><span class="cmp-num" aria-hidden="true">3</span><span class="cmp-name">Dossiers</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="cmp-group"><th scope="colgroup" colspan="4">Honoraires</th></tr>
-              <tr><th scope="row">Favoris, devis par code CCAM et estimation de la mutuelle</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Contrat mutuelle importé, dépassement modulé</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Règlement à la sortie par lien SMS, en 1, 3 ou 4&nbsp;fois</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Attente du remboursement de la mutuelle, avec alerte</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Reversions, comptabilité et export</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Suivi OPTAM-ACO, pour les signataires</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-            </tbody>
-            <tbody>
-              <tr class="cmp-group"><th scope="colgroup" colspan="4">Pour tout le cabinet</th></tr>
-              <tr><th scope="row">Secrétariat pour plusieurs praticiens et messagerie du cabinet</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Planning opératoire</th><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-            </tbody>
-            <tbody>
-              <tr class="cmp-group"><th scope="colgroup" colspan="4">Programmation</th></tr>
-              <tr><th scope="row">Lot de documents envoyé en un seul bouton</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Paraphe et signature dans l’espace patient</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Ordonnances pré- et postopératoires, ALD bizone</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-              <tr><th scope="row">Messagerie patient et parcours papier</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td><td class="is-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Inclus</span></td></tr>
-            </tbody>
-            <tbody>
-              <tr class="cmp-group"><th scope="colgroup" colspan="4">Dossiers</th></tr>
-              <tr><th scope="row">Consultation et dictée des comptes rendus</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-soon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="visually-hidden">En préparation</span></td></tr>
-              <tr><th scope="row">Résultats rattachés par l’INS, résumé à l’ouverture</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-soon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="visually-hidden">En préparation</span></td></tr>
-              <tr><th scope="row">Envois par messagerie de santé et au DMP</th><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-no"><span aria-hidden="true">–</span><span class="visually-hidden">Non inclus</span></td><td class="is-soon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="visually-hidden">En préparation</span></td></tr>
-            </tbody>
-          </table>
-          <p class="compare-legend"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Inclus</span><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>En préparation</span><span><b aria-hidden="true">–</b>Non inclus</span></p>
-          <div class="compare-cta">
-            <a class="btn btn-navy" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
-            <a class="btn btn-outline" href="tarifs.html">Tarifs et modules du secteur 2</a>
-            <a class="btn btn-outline" href="contact.html">Contacter l’équipe HONOLYS</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ÉQUIPE -->
-    <section class="section team on-dark" id="equipe" aria-labelledby="team-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="team-title">Chacun voit ce qui le concerne.</h2>
-          <p>Un même dossier, trois points de vue. Vous gardez la vue d’ensemble et la décision.</p>
-        </div>
-        <div class="roles">
-          <div class="role">
-            <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
-            <h3>Le praticien</h3>
-            <p class="role-verb">Décide et valide</p>
-            <p>Devis, ordonnances, codage, engagements&nbsp;: rien ne part sans votre validation.</p>
-          </div>
-          <div class="role">
-            <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg></span>
-            <h3>Le secrétariat</h3>
-            <p class="role-verb">Organise et relance</p>
-            <p>Pour un ou plusieurs praticiens&nbsp;: programmation à la clinique, pièces à compléter, relances et règlements au cabinet, sans jamais modifier le contenu médical.</p>
-          </div>
-          <div class="role">
-            <span class="role-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-            <h3>Le patient</h3>
-            <p class="role-verb">Comprend et avance</p>
-            <p>Il lit, paraphe, signe et règle depuis son téléphone. Il transmet ses garanties de mutuelle et ses examens. Sans internet, un parcours papier prend le relais.</p>
-          </div>
-        </div>
-        <div class="apps">
-          <div class="apps-copy">
-            <h3>Deux applications mobiles</h3>
-            <p><b>HONOLYS Pro</b> pour le cabinet et <b>HONOLYS Patient</b> pour vos patients viendront compléter la plateforme web. Elles ne sont pas encore disponibles.</p>
-          </div>
-          <div class="apps-phones" role="img" aria-label="Illustrations d’un téléphone Android et d’un iPhone. HONOLYS Pro et HONOLYS Patient sont toutes deux prévues sur Android et iOS.">
-            <span class="mini-phone mini-phone-android"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Pro</b></span>
-            <span class="mini-phone mini-phone-iphone"><span class="mini-phone-os">Android et iOS</span><span class="mini-phone-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="34" height="34"></span><b>HONOLYS Patient</b></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SÉCURITÉ : CIRCUIT DE DONNÉES ILLUSTRATIF -->
+<!-- Sécurité -->
 <section class="section security on-dark" id="securite" aria-labelledby="hl-heading">
   <div class="wrap hl-layout">
     <div class="hl-copy">
-      <div class="hl-eyebrow">UN ENVIRONNEMENT PROTÉGÉ</div>
       <h2 id="hl-heading">Vos données.<br>À l’intérieur.<br><span>En sécurité.</span></h2>
       <p>Un environnement HONOLYS autour d’un hébergement HDS, avec des accès adaptés au rôle de chacun.</p>
+      <ul class="hl-points">
+        <li>Double authentification pour le cabinet</li>
+        <li>Aucun devis, aucune ordonnance envoyés sans votre validation</li>
+        <li>Une trace de chaque action sensible</li>
+      </ul>
       <div class="hl-option">
-        <span class="hl-option-caption">MODULE OPTIONNEL · EN PRÉPARATION</span>
         <label class="hl-option-label">
-          <span><strong>Établissement de soins</strong><small>Clinique ou hôpital</small></span>
+          <span><strong>Établissement de soins</strong><small>Module optionnel prévu pour les cliniques et les hôpitaux</small></span>
           <input id="hl-facility-switch" type="checkbox" role="switch" disabled aria-controls="hl-facility-node hl-facility-detail">
         </label>
-        <div id="hl-facility-detail" hidden>Fonctions prévues : planning opératoire · Documents partagés · Suivi du séjour</div>
+        <div id="hl-facility-detail" hidden>L’établissement rejoint le même environnement, avec ses propres accès.</div>
       </div>
       <button id="hl-pause" type="button" hidden class="hl-pause" aria-pressed="false">Mettre les flux en pause</button>
       <span id="hl-state" class="hl-state" role="status" aria-live="polite">Activez l’option pour afficher l’établissement dans le circuit.</span>
     </div>
-    <div class="hl-diagram" id="hl-diagram" role="group" aria-label="Bouclier HONOLYS : praticien, secrétariat et patient reliés au serveur HDS dans un environnement fermé.">
+    <div class="hl-diagram" id="hl-diagram" role="group" data-visuel aria-label="Bouclier HONOLYS : praticien, secrétariat et patient reliés au serveur HDS dans un environnement fermé.">
       <svg class="hl-network" id="hl-network" viewBox="680 205 700 755" aria-hidden="true">
         <defs>
           <clipPath id="hl-reference-crop"><path d="M 680 280 H 700 V 205 H 1310 V 280 H 1380 V 960 H 680 Z"/></clipPath>
           <clipPath id="hl-shield-clip"><path d="M 1019 248 Q 1140 293 1290 334 L 1280 536 Q 1250 762 1019 893 Q 782 755 753 536 L 748 337 Q 892 296 1019 248 Z"/></clipPath>
         </defs>
-        <image href="assets/security/honolys-shield-reference.png" width="1536" height="1024" clip-path="url(#hl-reference-crop)"/>
+        <image href="assets/security/honolys-bouclier.webp" width="1536" height="1024" clip-path="url(#hl-reference-crop)"/>
         <g id="hl-links" clip-path="url(#hl-shield-clip)"></g>
         <g id="hl-particles" clip-path="url(#hl-shield-clip)"></g>
       </svg>
-      <div class="hl-facility" id="hl-facility-node" hidden><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg><strong>Établissement<br>de soins</strong><span>OPTION</span></div>
+      <div class="hl-facility" id="hl-facility-node" hidden><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg><strong>Établissement<br>de soins</strong><span>Option</span></div>
       <span class="visually-hidden">Praticien, secrétariat et patient. Serveur HDS au cœur du circuit interne.</span>
     </div>
   </div>
-  <div class="wrap hl-footer">Illustration du fonctionnement cible · Projet en développement. <a href="confidentialite.html">Confidentialité et données</a></div>
+  <div class="wrap hl-footer">Illustration du fonctionnement cible, projet en développement. <a href="confidentialite.html">Confidentialité et données</a></div>
 </section>
 
-    <!-- VISION -->
-    <section class="section vision" id="vision" aria-labelledby="vision-title">
-      <div class="wrap vision-grid">
-        <div class="vision-copy">
-          <h2 id="vision-title">Conçu par un chirurgien, à partir de la pratique.</h2>
-          <p>Un devis à expliquer, un règlement à retrouver, un engagement OPTAM à surveiller, un parcours à organiser&nbsp;: ces sujets font partie du quotidien d’un chirurgien de secteur&nbsp;2. HONOLYS est né de ce quotidien.</p>
-          <p>Le projet est conçu par le <strong>Dr&nbsp;Stéphane Elard, chirurgien urologue</strong>, pour les médecins spécialistes et les chirurgiens qui exercent en secteur&nbsp;2.</p>
-          <div class="signature">
-            <span class="signature-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="44" height="44"></span>
-            <span><b>Dr&nbsp;Stéphane Elard</b><span>Chirurgien urologue, fondateur de HONOLYS</span></span>
-          </div>
-        </div>
-        <ul class="principles">
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
-            <h3>La confidentialité d’abord</h3>
-            <p>La protection des données de santé guide chaque choix de conception.</p>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-            <h3>Rien ne part sans vous</h3>
-            <p>Aucun devis, aucune ordonnance n’est envoyé au patient sans la validation du praticien.</p>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>
-            <h3>Le terrain comme référence</h3>
-            <p>Chaque écran part d’un usage réel du cabinet et de son secrétariat.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- QUESTIONS -->
-    <section class="section faq" id="questions" aria-labelledby="faq-title">
-      <div class="wrap faq-grid">
-        <div class="faq-head">
-          <h2 id="faq-title">Vos questions.</h2>
-          <p>Le projet évolue avec les usages du cabinet. Une question qui n’est pas ici&nbsp;?</p>
-          <a class="btn btn-outline" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog">Poser une question</a>
-          <p><a href="faq.html">FAQ HONOLYS : honoraires, OPTAM-ACO, devis et programmation →</a></p>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Un établissement de soins pourra-t-il rejoindre HONOLYS&nbsp;?</summary>
-            <p>Un module optionnel est prévu pour les cliniques et les hôpitaux, autour du planning opératoire, des documents partagés et du suivi du séjour. Le bouclier de la section Sécurité illustre sa place dans l’environnement HONOLYS. Ce module est en préparation.</p>
-          </details>
-          <details>
-            <summary>Que représente le bouclier de sécurité&nbsp;?</summary>
-            <p>Il illustre le fonctionnement cible du projet&nbsp;: les espaces praticien, secrétariat et patient échangent dans l’environnement HONOLYS autour d’un hébergement HDS, avec des accès adaptés au rôle de chacun. Les points lumineux représentent des flux fictifs&nbsp;; aucune donnée patient ne circule dans cette démonstration.</p>
-          </details>
-
-          <details>
-            <summary>À qui s’adresse HONOLYS&nbsp;?</summary>
-            <p>Aux médecins spécialistes et chirurgiens exerçant en secteur&nbsp;2, notamment adhérents à l’OPTAM ou à l’OPTAM-ACO, ainsi qu’aux secrétariats qui les accompagnent.</p>
-          </details>
-          <details>
-            <summary>Quel module choisir&nbsp;?</summary>
-            <p>Honoraires pour sécuriser d’abord vos devis, vos règlements, vos reversions et votre suivi OPTAM-ACO. Programmation pour programmer aussi l’intervention, puis envoyer le lot de documents et le faire signer dans l’espace patient. Dossiers, en préparation, y ajoutera le dossier médical. Chaque module reprend le précédent&nbsp;: vous pouvez commencer par Honoraires et évoluer ensuite. <a href="#comparer-modules">Comparer les trois modules</a>.</p>
-          </details>
-          <details>
-            <summary>Puis-je utiliser HONOLYS dès aujourd’hui&nbsp;?</summary>
-            <p>HONOLYS est en cours de développement. Ce site et le film présentent le projet avec des interfaces illustratives et des données fictives. Demandez une présentation pour connaître les prochaines étapes.</p>
-          </details>
-          <details>
-            <summary>Le suivi OPTAM garantit-il le respect de mes engagements&nbsp;?</summary>
-            <p>Non. Le suivi donne de la visibilité sur vos indicateurs et vous aide à piloter votre activité. Il reste un outil d’aide&nbsp;: les chiffres de l’Assurance Maladie font foi, et les règles applicables s’examinent avec les organismes compétents.</p>
-          </details>
-          <details>
-            <summary>Puis-je adapter mon dépassement à la mutuelle du patient&nbsp;?</summary>
-            <p>Oui. Les garanties du patient sont importées dans son dossier&nbsp;: vous voyez la prise en charge estimée et le reste à charge, puis vous ajustez le dépassement si vous le souhaitez. Le nouveau devis part seul&nbsp;; le patient en confirme la bonne réception avant l’intervention.</p>
-          </details>
-          <details>
-            <summary>Comment suis-je prévenu du remboursement de la mutuelle&nbsp;?</summary>
-            <p>Par défaut, le patient règle à sa sortie. Au-delà du montant que vous fixez, il peut choisir d’attendre le remboursement de sa mutuelle&nbsp;: avec son accord, ce remboursement est détecté et vous recevez une alerte. Vous pouvez alors le relancer en un clic. Aucun paiement n’est déclenché sans sa validation.</p>
-          </details>
-          <details>
-            <summary>Mes patients peuvent-ils régler en plusieurs fois&nbsp;?</summary>
-            <p>Oui, si vous le proposez&nbsp;: le patient règle depuis son espace, en une fois ou en 3 ou 4&nbsp;fois.</p>
-          </details>
-          <details>
-            <summary>Mes patients doivent-ils installer une application&nbsp;?</summary>
-            <p>Non. Le patient suit son parcours depuis un lien personnel, sur son téléphone ou son ordinateur. Une application HONOLYS Patient est en préparation. Pour un patient sans internet, le cabinet bascule sur un parcours papier&nbsp;: documents imprimés, signés à la main puis numérisés.</p>
-          </details>
-          <details>
-            <summary>Le secrétariat peut-il modifier le dossier médical&nbsp;?</summary>
-            <p>Non. Le secrétariat organise les dossiers&nbsp;: pièces, rendez-vous, relances. Le contenu médical, comme les ordonnances et les comptes rendus, reste sous la validation du praticien.</p>
-          </details>
-          <details>
-            <summary>Comment demander une présentation&nbsp;?</summary>
-            <p>Utilisez le bouton «&nbsp;Demander une présentation&nbsp;»&nbsp;: vous pourrez envoyer votre demande ou préparer un e-mail si l’envoi direct n’est pas disponible. Vous pouvez aussi écrire à <a href="mailto:contact@honolys.fr">contact@honolys.fr</a>.</p>
-          </details>
-          <details>
-            <summary>J’ai déjà un compte. Où me connecter&nbsp;?</summary>
-            <p>Sur <a href="https://app.honolys.fr" target="_blank" rel="noopener">app.honolys.fr<span class="visually-hidden">, nouvel onglet</span></a>, avec vos identifiants habituels.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- APPEL FINAL -->
-    <section class="final on-dark" id="contact" aria-labelledby="final-title">
-      <div class="wrap final-inner">
-        <h2 id="final-title">Plus de temps pour l’essentiel.</h2>
-        <p>Parlons de votre cabinet&nbsp;: vos interventions, vos honoraires, vos engagements.</p>
-        <div class="final-actions">
-          <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
-          <a class="btn btn-ghost btn-lg" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire</a>
-          <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
-        </div>
-        <p class="final-mail">Ou directement&nbsp;: <a href="mailto:contact@honolys.fr">contact@honolys.fr</a> <button class="copy-btn" type="button" data-copy="contact@honolys.fr"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier l’adresse</span></button></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer on-dark">
-    <div class="wrap footer-main">
-      <a class="brand" href="#top">
-        <span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span>
-        <span class="brand-name">HONOLYS</span>
-        <span class="visually-hidden">, retour en haut de page</span>
-      </a>
-      <p class="footer-sign">Le cockpit unique de votre cabinet.</p>
-      <nav class="footer-nav" aria-label="Liens de pied de page">
-        <ul>
-          <li><a href="#film">Le film</a></li>
-          <li><a href="#securite">Sécurité</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="tarifs.html">Tarifs</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://app.honolys.fr" target="_blank" rel="noopener">Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a></li>
-          <li><a href="mentions.html">Mentions légales</a></li>
-          <li><a href="confidentialite.html">Confidentialité</a></li>
-          <li><a href="conditions-contractuelles.html">Conditions contractuelles (projets)</a></li><li><a href="informations.html">Informations du site</a></li>
-        </ul>
-      </nav>
+<!-- Fondateur et présentation -->
+<section class="origine" id="vision" aria-labelledby="origine-titre">
+  <div class="wrap origine-grille">
+    <div>
+      <h2 id="origine-titre">Conçu par un chirurgien, à partir de la pratique.</h2>
+      <p>Un devis à expliquer, un règlement à retrouver, une sortie à préparer entre deux interventions : HONOLYS est né de ce quotidien, pour les médecins spécialistes et les chirurgiens qui exercent en secteur 2.</p>
+      <p class="origine-nom"><b>Dr Stéphane Elard</b>Chirurgien urologue, fondateur de HONOLYS</p>
     </div>
-    <div class="wrap footer-bottom">
-      <span>© 2026 HONOLYS</span>
-      <span>Projet en développement. Interfaces illustratives, données fictives.</span>
+    <div class="invitation">
+      <h3>Le film ne montre pas tout.</h3>
+      <p>HONOLYS se découvre en direct, sur des données fictives, à partir de votre spécialité et de votre organisation. Vous voyez les écrans de près et vous posez toutes vos questions.</p>
+      <a class="btn btn-navy btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
     </div>
-  </footer>
-
-  <div class="mobile-cta" id="mobile-cta" hidden>
-    <a class="btn btn-teal" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
-    <button class="mobile-cta-film" type="button" data-play-film><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Le film</span></button>
   </div>
+</section>
 
-  <!-- Menu mobile -->
-  <dialog class="menu-dialog on-dark" id="menu-dialog" aria-label="Menu">
-    <div class="menu-top">
-      <span class="brand"><span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span><span class="brand-name">HONOLYS</span></span>
-      <button class="icon-btn" type="button" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fermer le menu</span></button>
+<!-- Questions -->
+<section class="section faq" id="questions" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <h2 id="faq-title">Vos questions.</h2>
+      <p>Une question qui n’est pas ici ?</p>
+      <a class="btn btn-outline" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog">Poser une question</a>
+      <p><a href="faq.html">Toutes les questions fréquentes</a></p>
     </div>
-    <nav aria-label="Navigation mobile">
-      <ul class="menu-links">
-        <li><a href="#film">Le film</a></li>
-        <li><a href="#mutuelle">Mutuelle et règlement</a></li>
-        <li><a href="#journee">Une journée au cabinet</a></li>
-        <li><a href="#modules">Les modules</a></li>
-        <li><a href="#equipe">Praticien, secrétariat, patient</a></li>
-        <li><a href="#securite">Sécurité et établissement de soins</a></li>
-        <li><a href="#vision">Le fondateur</a></li>
-        <li><a href="#questions">Questions</a></li>
-        <li><a href="tarifs.html">Tarifs et abonnement</a></li>
-      </ul>
-    </nav>
-    <div class="menu-actions">
+    <div class="faq-list">
+      <details>
+        <summary>À qui s’adresse HONOLYS ?</summary>
+        <p>Aux médecins spécialistes et chirurgiens exerçant en secteur 2, notamment adhérents à l’OPTAM ou à l’OPTAM-ACO, ainsi qu’aux secrétariats qui les accompagnent.</p>
+      </details>
+      <details>
+        <summary>Puis-je l’utiliser dès aujourd’hui ?</summary>
+        <p>HONOLYS est en cours de développement. Une présentation vous permet de voir où en est le projet, quelles fonctions sont disponibles et lesquelles arrivent.</p>
+      </details>
+      <details>
+        <summary>Quel module choisir ?</summary>
+        <p>Honoraires pour sécuriser d’abord vos devis, vos règlements et votre comptabilité. Programmation pour préparer aussi l’intervention avec le patient et suivre vos engagements OPTAM-ACO. Dossiers pour y ajouter le dossier médical. Vous pouvez commencer par le premier et évoluer ensuite.</p>
+      </details>
+      <details>
+        <summary>Faut-il remplacer mon logiciel de cabinet ?</summary>
+        <p>Ce n’est pas une condition. Les échanges possibles avec vos outils actuels se vérifient ensemble, selon votre configuration.</p>
+      </details>
+      <details>
+        <summary>Mes patients doivent-ils installer une application ?</summary>
+        <p>Non. Le patient suit son parcours depuis un lien personnel, sur son téléphone ou son ordinateur. Pour un patient sans internet, le cabinet passe par un parcours papier.</p>
+      </details>
+      <details>
+        <summary>Le secrétariat peut-il modifier le dossier médical ?</summary>
+        <p>Non. Le secrétariat organise et relance. Le contenu médical, comme les ordonnances et les comptes rendus, reste sous la validation du praticien.</p>
+      </details>
+      <details>
+        <summary>Le suivi OPTAM garantit-il le respect de mes engagements ?</summary>
+        <p>Non. Il donne de la visibilité sur vos indicateurs et vous aide à piloter votre activité. Les chiffres de l’Assurance Maladie font foi, et les règles applicables s’examinent avec les organismes compétents.</p>
+      </details>
+      <details>
+        <summary>Combien coûte HONOLYS ?</summary>
+        <p>Les tarifs sont établis sur demande, selon les modules, le nombre d’utilisateurs et l’accompagnement. La page <a href="tarifs.html">Tarifs</a> détaille les points à préciser. Une présentation n’engage à rien.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Appel final -->
+<section class="final on-dark" id="contact" aria-labelledby="final-title">
+  <div class="wrap final-inner">
+    <h2 id="final-title">Plus de temps pour l’essentiel.</h2>
+    <p>Parlons de votre cabinet : vos interventions, vos honoraires, vos engagements.</p>
+    <div class="final-actions">
       <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+      <a class="btn btn-ghost btn-lg" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire</a>
       <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
     </div>
-  </dialog>
+    <p class="final-mail">Ou directement : <span data-adresse>contact [arobase] honolys.fr</span> <button class="copy-btn" type="button" data-copier-adresse hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier l’adresse</span></button></p>
+  </div>
+</section>
+</main>
 
-  <!-- Contact -->
-  <dialog class="sheet" id="contact-dialog" aria-labelledby="contact-title">
-    <button class="icon-btn sheet-close" type="button" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fermer</span></button>
-    <h2 id="contact-title">Demander une présentation</h2>
-    <p class="sheet-intro">En cas d’indisponibilité du formulaire, vous pourrez ouvrir votre messagerie avec la demande préremplie ou copier le message.</p>
-    <form id="contact-form" novalidate data-endpoint="https://app.honolys.fr/api/vitrine/contact" data-whatsapp="33972211077">
-      <fieldset class="intent">
-        <legend>Votre demande</legend>
-        <label><input type="radio" name="intent" value="presentation" checked> Une présentation</label>
-        <label><input type="radio" name="intent" value="question"> Une question</label>
-      </fieldset>
-      <div class="field-row">
-        <div class="field">
-          <label for="f-name">Nom</label>
-          <input id="f-name" name="name" type="text" autocomplete="family-name" maxlength="120" required aria-describedby="f-name-error" autofocus>
-          <p class="field-error" id="f-name-error" hidden>Indiquez votre nom pour que nous puissions vous répondre.</p>
-        </div>
-        <div class="field">
-          <label for="f-email">Adresse e-mail</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="f-email-error">
-          <p class="field-error" id="f-email-error" hidden>Indiquez une adresse e-mail valide : c’est à elle que nous répondons.</p>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="f-specialty">Spécialité <span class="opt">(facultatif)</span></label>
-          <input id="f-specialty" name="specialty" type="text" maxlength="120" autocomplete="organization-title">
-        </div>
-        <div class="field">
-          <label for="f-phone">Téléphone <span class="opt">(facultatif)</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-        </div>
+<footer class="site-footer on-dark">
+  <div class="wrap footer-main">
+    <a class="brand" href="#top">
+      <span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span>
+      <span class="brand-name">HONOLYS</span>
+      <span class="visually-hidden">, retour en haut de page</span>
+    </a>
+    <p class="footer-sign">Le cockpit unique de votre cabinet.</p>
+    <nav class="footer-nav" aria-label="Liens de pied de page">
+      <ul>
+        <li><a href="#film">Le film</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="honoraires-medicaux.html">Honoraires médicaux</a></li>
+        <li><a href="optam-aco.html">Suivi OPTAM-ACO</a></li>
+        <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="conditions-contractuelles.html">Conditions contractuelles</a></li>
+        <li><a href="informations.html">Informations du site</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 HONOLYS. <a href="mentions.html#propriete">Reproduction et collecte automatisée interdites sans autorisation</a>.</span>
+    <span>Projet en développement. Film et illustrations sur données fictives.</span>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobile-cta" hidden>
+  <a class="btn btn-teal" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+</div>
+
+<!-- Menu mobile -->
+<dialog class="menu-dialog on-dark" id="menu-dialog" aria-label="Menu">
+  <div class="menu-top">
+    <span class="brand"><span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span><span class="brand-name">HONOLYS</span></span>
+    <button class="icon-btn" type="button" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fermer le menu</span></button>
+  </div>
+  <nav aria-label="Navigation mobile">
+    <ul class="menu-links">
+      <li><a href="#film">Le film</a></li>
+      <li><a href="#journee">La journée</a></li>
+      <li><a href="#equipe">L’équipe</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#securite">Sécurité</a></li>
+      <li><a href="#vision">Le fondateur</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="tarifs.html">Tarifs</a></li>
+    </ul>
+  </nav>
+  <div class="menu-actions">
+    <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+    <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
+  </div>
+</dialog>
+
+<!-- Contact -->
+<dialog class="sheet" id="contact-dialog" aria-labelledby="contact-title">
+  <button class="icon-btn sheet-close" type="button" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fermer</span></button>
+  <h2 id="contact-title">Demander une présentation</h2>
+  <p class="sheet-intro">Quelques lignes suffisent. Nous vous répondons par e-mail.</p>
+  <form id="contact-form" novalidate data-endpoint="https://app.honolys.fr/api/vitrine/contact" data-w="NzcwMTEyMjc5MzM=">
+    <fieldset class="intent">
+      <legend>Votre demande</legend>
+      <label><input type="radio" name="intent" value="presentation" checked> Une présentation</label>
+      <label><input type="radio" name="intent" value="question"> Une question</label>
+    </fieldset>
+    <div class="field-row">
+      <div class="field">
+        <label for="f-name">Nom</label>
+        <input id="f-name" name="name" type="text" autocomplete="family-name" maxlength="120" required aria-describedby="f-name-error" autofocus>
+        <p class="field-error" id="f-name-error" hidden>Indiquez votre nom pour que nous puissions vous répondre.</p>
       </div>
       <div class="field">
-        <label for="f-place">Ville ou établissement <span class="opt">(facultatif)</span></label>
-        <input id="f-place" name="place" type="text" maxlength="120">
+        <label for="f-email">Adresse e-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="f-email-error">
+        <p class="field-error" id="f-email-error" hidden>Indiquez une adresse e-mail valide : c’est à elle que nous répondons.</p>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="f-specialty">Spécialité <span class="opt">(facultatif)</span></label>
+        <input id="f-specialty" name="specialty" type="text" maxlength="120" autocomplete="organization-title">
       </div>
       <div class="field">
-        <label for="f-message" data-message-label>Votre message <span class="opt">(facultatif)</span></label>
-        <p class="opt" id="f-message-hint">Décrivez les besoins de votre cabinet sans indiquer de nom de patient ni de donnée médicale.</p>
-        <textarea id="f-message" name="message" rows="4" maxlength="3000" aria-describedby="f-message-hint f-message-error"></textarea>
-        <p class="field-error" id="f-message-error" hidden>Écrivez votre question avant d’envoyer votre demande.</p>
+        <label for="f-phone">Téléphone <span class="opt">(facultatif)</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
       </div>
-      <div class="hp-field" aria-hidden="true" hidden>
-        <label for="f-site">Ne pas remplir ce champ</label>
-        <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-place">Ville ou établissement <span class="opt">(facultatif)</span></label>
+      <input id="f-place" name="place" type="text" maxlength="120">
+    </div>
+    <div class="field">
+      <label for="f-message" data-message-label>Votre message <span class="opt">(facultatif)</span></label>
+      <p class="opt" id="f-message-hint">Décrivez les besoins de votre cabinet sans indiquer de nom de patient ni de donnée médicale.</p>
+      <textarea id="f-message" name="message" rows="4" maxlength="3000" aria-describedby="f-message-hint f-message-error"></textarea>
+      <p class="field-error" id="f-message-error" hidden>Écrivez votre question avant d’envoyer votre demande.</p>
+    </div>
+    <div class="hp-field" aria-hidden="true" hidden>
+      <label for="f-site">Ne pas remplir ce champ</label>
+      <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="contact-actions">
+      <button class="btn btn-navy btn-lg" type="submit" data-send><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Envoyer ma demande</span></button>
+      <button class="btn btn-whatsapp btn-lg" type="button" data-whatsapp-btn hidden><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Écrire sur WhatsApp</span></button>
+    </div>
+    <p class="form-note">Votre demande est transmise à l’équipe HONOLYS par le serveur HONOLYS. Ne transmettez aucune donnée patient. <a href="confidentialite.html#courriels">Confidentialité et vos droits</a></p>
+    <div class="sent" id="contact-sent" hidden tabindex="-1">
+      <p role="status"><b>Votre demande est envoyée.</b> Nous vous répondons à l’adresse <span data-sent-email></span>.</p>
+    </div>
+    <p class="field-error contact-error" id="contact-error" role="alert" hidden></p>
+    <div class="sent" id="contact-fallback" hidden tabindex="-1">
+      <p role="status"><b>L’envoi direct n’a pas abouti : votre messagerie s’ouvre avec le message prêt.</b> Rien ne s’est ouvert ? Copiez le message et envoyez-le à <span data-adresse>contact [arobase] honolys.fr</span>.</p>
+      <div class="sent-actions">
+        <button class="copy-btn" type="button" data-copy-message><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier le message</span></button>
       </div>
-      <div class="contact-actions">
-        <button class="btn btn-navy btn-lg" type="submit" data-send><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Envoyer ma demande</span></button>
-        <button class="btn btn-whatsapp btn-lg" type="button" data-whatsapp-btn hidden><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Écrire sur WhatsApp</span></button>
-      </div>
-      <p class="form-note">Votre demande est transmise à contact@honolys.fr par le serveur HONOLYS. Ne transmettez aucune donnée patient. <a href="confidentialite.html#courriels">Confidentialité et vos droits</a>.</p>
-      <div class="sent" id="contact-sent" hidden tabindex="-1">
-        <p role="status"><b>Votre demande est envoyée.</b> Nous vous répondons à l’adresse <span data-sent-email></span>.</p>
-      </div>
-      <p class="field-error contact-error" id="contact-error" role="alert" hidden></p>
-      <div class="sent" id="contact-fallback" hidden tabindex="-1">
-        <p role="status"><b>L’envoi direct n’a pas abouti&nbsp;: votre messagerie s’ouvre avec le message prêt.</b> Rien ne s’est ouvert&nbsp;? Copiez le message et envoyez-le à contact@honolys.fr.</p>
-        <div class="sent-actions">
-          <button class="copy-btn" type="button" data-copy-message><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier le message</span></button>
-          <button class="copy-btn" type="button" data-copy="contact@honolys.fr"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier l’adresse</span></button>
-        </div>
-      </div>
-    </form>
-  </dialog>
+    </div>
+  </form>
+</dialog>
 
-  <!-- Informations -->
-  <dialog class="sheet" id="info-dialog" aria-labelledby="info-title">
-    <button class="icon-btn sheet-close" type="button" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fermer</span></button>
-    <h2 id="info-title">Informations du site</h2>
-    <p>Projet porté par la SASU HONOLYS. Fondateur&nbsp;: Dr&nbsp;Stéphane Elard, chirurgien urologue. Contact&nbsp;: <a href="mailto:contact@honolys.fr">contact@honolys.fr</a>.</p>
-    <p>Ce site présente un projet en développement. Les écrans et les données de démonstration sont fictifs&nbsp;; ils n’affichent aucune donnée patient réelle.</p>
-    <p>Le formulaire transmet votre demande à contact@honolys.fr par le serveur HONOLYS, sans la conserver dans une base de contacts. Ce site n’utilise ni cookie, ni outil de publicité, ni mesure d’audience. La police Manrope est hébergée avec le site.</p>
-  </dialog>
-
-  <p class="visually-hidden" aria-live="polite" id="global-live"></p>
+<p class="visually-hidden" aria-live="polite" id="global-live"></p>
 </body>
 </html>
-
