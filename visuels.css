@@ -1,0 +1,100 @@
+/* HONOLYS. Visuels volontairement masqués et modules emboîtés. © HONOLYS, tous droits réservés. */
+
+/* ---------- Écrans masqués ---------- */
+.visuel {
+  border-radius: 28px; overflow: hidden; line-height: 0;
+  background: linear-gradient(160deg, #0f4766 0%, #0b3554 42%, #071f34 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09);
+}
+.visuel svg { width: 100%; height: auto; }
+.visuel .t { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.visuel .masque { fill: rgba(255, 255, 255, .2); }
+.visuel .cadre { fill: rgba(255, 255, 255, .045); stroke: rgba(255, 255, 255, .13); }
+.visuel .plein { fill: rgba(255, 255, 255, .1); }
+.visuel .papier { fill: #f7f5ef; }
+.visuel .encre { fill: rgba(11, 53, 84, .24); }
+.visuel .accent, .visuel .voix { fill: var(--teal); }
+.visuel .nuit { fill: rgba(7, 31, 52, .5); }
+.visuel .fort { fill: #0b3554; }
+.visuel .clair { fill: rgba(255, 255, 255, .7); }
+.visuel .coche, .visuel .coche-claire { fill: none; stroke: #071f34; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.visuel .coche-claire { stroke: var(--teal-light); }
+.visuel .grande { stroke-width: 10; }
+
+.voix rect { transform-box: fill-box; transform-origin: center; }
+.signature { fill: none; stroke: #0b3554; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.tampon rect { fill: none; stroke: #16727a; stroke-width: 1.6; }
+.tampon path { fill: none; stroke: #16727a; stroke-width: 4; stroke-linecap: round; opacity: .45; }
+.ecrit rect { transform-box: fill-box; transform-origin: left; }
+.libre { fill: none; stroke: var(--teal-light); stroke-width: 1.6; stroke-dasharray: 6 6; }
+.lit path { fill: rgba(255, 255, 255, .13); }
+.vus { fill: var(--teal); }
+.vus-c path { fill: none; stroke: #071f34; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.vus circle, .vus-c path { transform-box: fill-box; transform-origin: center; }
+.tel { fill: #04121f; stroke: #3c7391; stroke-width: 1.6; }
+.coeur { fill: none; stroke: #16727a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.onde { fill: none; stroke: var(--teal); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.branches path { stroke-dasharray: 1 2; }
+.noeud rect { fill: #0f4766; stroke: rgba(141, 226, 229, .55); stroke-width: 1.6; }
+.picto { fill: none; stroke: var(--teal-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.anneau-fond, .anneau { fill: none; stroke-width: 8; stroke: rgba(255, 255, 255, .13); }
+.anneau { stroke: var(--teal); stroke-linecap: round; stroke-dasharray: 1 2; transform-box: fill-box; transform-origin: center; transform: rotate(-90deg); }
+.limite { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+.mois rect { fill: rgba(255, 255, 255, .13); }
+.avenir rect { fill: none; stroke: rgba(255, 255, 255, .24); stroke-dasharray: 4 5; }
+.projete { opacity: .45; stroke-dasharray: 2 9; }
+.halo { fill: rgba(78, 201, 207, .25); }
+.parcours, .courbe { stroke-dasharray: 1 2; }
+
+/* Une seule lecture, quand le visuel arrive à l'écran */
+.vu .voix rect { animation: parler 1.1s ease-in-out 3 alternate both; }
+.vu .voix rect:nth-child(3n+1) { animation-duration: .8s; }
+.vu .voix rect:nth-child(3n+2) { animation-duration: .95s; animation-delay: .12s; }
+.vu .ecrit rect { animation: ecrire .5s var(--ease-io) both; }
+.vu .ecrit rect:nth-child(1) { animation-delay: .5s; } .vu .ecrit rect:nth-child(2) { animation-delay: .95s; } .vu .ecrit rect:nth-child(3) { animation-delay: 1.4s; }
+.vu .ecrit rect:nth-child(4) { animation-delay: 1.85s; } .vu .ecrit rect:nth-child(5) { animation-delay: 2.3s; } .vu .ecrit rect:nth-child(6) { animation-delay: 2.7s; }
+.vu .signature { animation: tracer 1s ease-in-out 3.3s both; }
+.vu .tampon { animation: fondre .4s ease 4.2s both; }
+.vu .arrive { animation: arriver 1.3s var(--ease-io) .3s both; }
+.vu .arrive .coche { animation: tracer .4s ease 1.7s both; }
+.vu .parcours { animation: tracer 3.2s linear .2s both; }
+.vu .vus circle, .vu .vus-c path { animation: poser .35s var(--ease-out) both; }
+.vu .vus circle:nth-child(1), .vu .vus-c path:nth-child(1) { animation-delay: .75s; } .vu .vus circle:nth-child(2), .vu .vus-c path:nth-child(2) { animation-delay: 1.5s; }
+.vu .vus circle:nth-child(3), .vu .vus-c path:nth-child(3) { animation-delay: 2.25s; } .vu .vus circle:nth-child(4), .vu .vus-c path:nth-child(4) { animation-delay: 3s; }
+.vu .coeur { animation: tracer 1s linear 3.4s both; }
+.vu .grande { animation: tracer .45s ease .4s both; }
+.vu .onde { animation: onde 1.5s ease-out .8s; } .vu .onde-2 { animation-delay: 1.15s; }
+.vu .branches path { animation: tracer .8s ease-in-out .95s both; }
+.vu .noeud rect { animation: allumer .4s ease 1.7s both; }
+.vu .anneau { animation: tracer 1.4s var(--ease-io) 1.8s both; }
+.vu .coche-claire { animation: tracer .4s ease 3.1s both; }
+.vu .courbe { animation: tracer 1.8s linear .2s both; }
+.vu .halo { animation: poser .4s var(--ease-out) 1.9s both; transform-box: fill-box; transform-origin: center; }
+@keyframes parler { from { transform: scaleY(.28); } to { transform: none; } }
+@keyframes ecrire { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes fondre { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arriver { from { transform: translate(-440px, 0); opacity: .2; } 30% { opacity: 1; } to { transform: none; } }
+@keyframes onde { from { opacity: .9; transform: none; } to { opacity: 0; transform: scale(1.75); } }
+@keyframes allumer { from { fill: rgba(255, 255, 255, .04); } to { fill: #0f4766; } }
+
+/* Tracés communs */
+@keyframes tracer { from { stroke-dashoffset: 1.001; } to { stroke-dashoffset: 0; } }
+@keyframes poser { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+
+/* ---------- Modules emboîtés ---------- */
+.boites { margin-top: clamp(32px, 4vw, 60px); }
+.boite { display: grid; align-items: center; border-radius: 30px; }
+.boite h3 { font-size: clamp(24px, 2.2vw, 31px); letter-spacing: -.03em; }
+.boite p { margin-top: 10px; font-size: 17px; line-height: 1.55; }
+.boite-3 { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); padding: 14px; border-radius: 40px; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.boite-2 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 14px; background: var(--teal); color: var(--deep); }
+.boite-1 { align-content: center; padding: clamp(26px, 3vw, 44px); border-radius: 20px; min-height: 270px; background: var(--navy); color: #ffffff; }
+.boite-1 p { color: #cfdde6; }
+.boite-texte { padding: clamp(22px, 2.6vw, 40px); }
+.boite-3 > .boite-texte p { color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .visuel { border-radius: 20px; }
+  .boite-3, .boite-2 { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .boite-3 { border-radius: 30px; } .boite-2 { border-radius: 22px; } .boite-1 { min-height: 0; border-radius: 14px; }
+}

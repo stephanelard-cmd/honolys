@@ -1,4 +1,67 @@
+# HONOLYS. L'indexation par les moteurs de recherche est la bienvenue.
+# La collecte automatisée, l'aspiration du site et la fouille de textes et de données
+# (dont l'entraînement d'une intelligence artificielle) sont interdites sans accord écrit :
+# article L.122-5-3 du Code de la propriété intellectuelle, article 4 de la directive (UE) 2019/790.
+# Conditions : https://honolys.fr/mentions.html#propriete
+
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
+Disallow: /scripts/
+Disallow: /assets/honolys-presentation-v10.mp4
+
+# Entraînement et collecte pour l'intelligence artificielle
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: webzio-extended
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: PanguBot
+User-agent: Timpibot
+User-agent: Kangaroo Bot
+User-agent: FirecrawlAgent
+User-agent: Scrapy
+Disallow: /
+
+# Aspirateurs de sites
+User-agent: HTTrack
+User-agent: WebCopier
+User-agent: WebZIP
+User-agent: WebStripper
+User-agent: WebReaper
+User-agent: Teleport
+User-agent: TeleportPro
+User-agent: Offline Explorer
+User-agent: SiteSnagger
+User-agent: Wget
+User-agent: curl
+Disallow: /
+
+# Analyse concurrentielle automatisée
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+User-agent: serpstatbot
+User-agent: BuiltWith
+Disallow: /
 
 Sitemap: https://honolys.fr/sitemap.xml

@@ -1,4 +1,4 @@
-/* Interactions locales des pages d’information : aucune requête ni stockage. */
+/* HONOLYS. Interactions des pages d’information, sans stockage. */
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
@@ -9,7 +9,18 @@
     try { await navigator.clipboard.writeText(text); button.textContent = 'Copié'; announce('Copié dans le presse-papiers.'); }
     catch { announce('La copie automatique est indisponible. Sélectionnez le texte pour le copier.'); button.textContent = 'Sélectionnez le texte pour copier'; }
   };
-  all('[data-copy-text]').forEach(button => { button.hidden = false; button.addEventListener('click', () => copy(button.dataset.copyText, button)); });
+  const address = ['contact', 'honolys.fr'].join('\u0040');
+  all('[data-copier-adresse]').forEach(button => { button.hidden = false; button.addEventListener('click', () => copy(address, button)); });
+
+  // Chaque visuel se joue une fois, à son arrivée à l'écran.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const jeu = new IntersectionObserver(entrees => entrees.forEach(entree => {
+      if (!entree.isIntersecting) return;
+      entree.target.classList.add('vu');
+      jeu.unobserve(entree.target);
+    }), {threshold: .45});
+    all('.visuel').forEach(visuel => jeu.observe(visuel));
+  }
 
   const search = $('#faq-search');
   if (search) {
@@ -27,7 +38,7 @@
       entries.forEach(({detail,text}) => { detail.hidden = !words.every(word => text.includes(word)); });
       groups.forEach(group => { group.hidden = !entries.some(entry => entry.group === group && !entry.detail.hidden); });
       const count = entries.filter(({detail}) => !detail.hidden).length;
-      $('#faq-count').textContent = words.length ? `${count} question${count > 1 ? 's' : ''} trouvée${count > 1 ? 's' : ''}` : `${entries.length} questions · ${groups.length} thèmes`;
+      $('#faq-count').textContent = words.length ? `${count} question${count > 1 ? 's' : ''} trouvée${count > 1 ? 's' : ''}` : `${entries.length} questions, ${groups.length} thèmes`;
       $('#faq-empty').hidden = count !== 0;
       all('.topic-nav a').forEach(link => { const group = groups.find(g => '#' + g.id === link.getAttribute('href')); link.hidden = !!group?.hidden; });
       syncToggle();
@@ -61,8 +72,9 @@
     const intent = new URLSearchParams(location.search).get('objet');
     if (Object.hasOwn(subjects, intent)) $('#contact-intent').value = intent;
     const endpoint = form.dataset.endpoint;
-    // Numéro WhatsApp de HONOLYS (attribut data-whatsapp), chiffres seuls au format international. Vide : bouton masqué.
-    const whatsapp = String(form.dataset.whatsapp || '').replace(/\D/g, '').replace(/^0(\d{9})$/, '33$1');
+    // Ligne WhatsApp de HONOLYS, codée dans l'attribut data-w. Vide ou illisible : bouton masqué.
+    let whatsapp = '';
+    try { whatsapp = atob(form.dataset.w || '').split('').reverse().join('').replace(/\D/g, ''); } catch { whatsapp = ''; }
     const sendButton = form.querySelector('[data-send]');
     const whatsappButton = form.querySelector('[data-whatsapp-btn]');
     if (whatsappButton && /^\d{8,15}$/.test(whatsapp)) whatsappButton.hidden = false;
@@ -107,7 +119,7 @@
       const label = sendButton.querySelector('span');
       sendButton.disabled = true; sendButton.setAttribute('aria-busy','true'); label.textContent = 'Envoi en cours…';
       const result = await send(d);
-      sendButton.disabled = false; sendButton.setAttribute('aria-busy','false'); label.textContent = 'Envoyer mon message →';
+      sendButton.disabled = false; sendButton.setAttribute('aria-busy','false'); label.textContent = 'Envoyer mon message';
       if (result.ok) {
         $('#message-sent [data-sent-email]').textContent = d.email;
         $('#message-sent').hidden = false;
@@ -125,9 +137,9 @@
       // Serveur injoignable ou envoi indisponible : message prêt à envoyer depuis la messagerie.
       const subject = subjects[d.intention];
       const body = compose(d);
-      prepared = `À : contact@honolys.fr\nObjet : ${subject}\n\n${body}`;
+      prepared = `À : ${address}\nObjet : ${subject}\n\n${body}`;
       $('#message-text').textContent = prepared;
-      $('#message-mailto').href = `mailto:contact@honolys.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $('#message-mailto').href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       $('#message-copy').textContent = 'Copier le message';
       $('#message-result').hidden = false;
       $('#message-result').focus();
