@@ -152,3 +152,18 @@
   .faq-tools .support-field { flex-basis: 100%; }
 }
 @media print { .motif, .support-cta, .topic-nav, .faq-tools { display: none; } }
+
+/* Deux gestes de contact, étapes numérotées et bloc WhatsApp */
+.deux-gestes { display: flex; flex-wrap: wrap; align-content: start; gap: 14px; }
+.deux-gestes .petit { flex-basis: 100%; }
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: etape; display: grid; gap: 26px; }
+.etapes li { counter-increment: etape; position: relative; padding-left: 58px; min-height: 38px; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+.etapes li::before { content: counter(etape); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: var(--deep); font-weight: 800; }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 40px; bottom: -20px; width: 2px; background: var(--line-strong); }
+.etapes b { color: var(--ink); font-weight: 750; }
+.etapes a { color: var(--teal-ink); font-weight: 700; }
+.contact-wa { margin: 34px 0 26px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.contact-wa h3 { font-size: clamp(22px, 2vw, 27px); letter-spacing: -.03em; }
+.contact-wa .contact-numero { margin: 8px 0 18px; font-size: 21px; font-weight: 750; color: var(--ink); }
+.contact-wa .petit { margin-top: 14px; }
+@media (max-width: 720px) { .deux-gestes .btn { width: 100%; } }

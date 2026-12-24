@@ -68,7 +68,7 @@
   const form = $('#support-contact');
   if (form) {
     form.hidden = false;
-    const subjects = {presentation:'Demande de présentation HONOLYS',tarifs:'Tarifs et périmètre HONOLYS',question:'Question sur HONOLYS',retour:'Retour sur le projet HONOLYS',donnees:'Demande relative à mes données',acces:'Problème d’accès à HONOLYS'};
+    const subjects = {presentation:'Demande de présentation HONOLYS',pilote:'Candidature de praticien pilote HONOLYS',tarifs:'Tarifs et périmètre HONOLYS',question:'Question sur HONOLYS',retour:'Retour sur le projet HONOLYS',donnees:'Demande relative à mes données',acces:'Problème d’accès à HONOLYS'};
     const intent = new URLSearchParams(location.search).get('objet');
     if (Object.hasOwn(subjects, intent)) $('#contact-intent').value = intent;
     const endpoint = form.dataset.endpoint;
@@ -90,6 +90,7 @@
       if (!emailPattern.test(value('email'))) { $('#contact-email').focus(); announce('Indiquez une adresse e-mail valide.'); return null; }
       if (!value('message')) { $('#contact-message').focus(); announce('Écrivez votre message.'); return null; }
       const intention = Object.hasOwn(subjects, value('intent')) ? value('intent') : 'question';
+      // Le serveur classe une candidature de pilote parmi les demandes de présentation : elle est annoncée en tête du message.
       return {intention, nom:value('name'), email:value('email'), specialite:value('specialty'), lieu:value('place'), telephone:value('phone'), message:value('message'), site:value('site')};
     };
     const compose = d => {
@@ -104,7 +105,7 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
       try {
-        const response = await fetch(endpoint, {method:'POST', mode:'cors', credentials:'omit', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d), signal:controller.signal});
+        const response = await fetch(endpoint, {method:'POST', mode:'cors', credentials:'omit', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d.intention === 'pilote' ? {...d, intention:'presentation', message:'Candidature de praticien pilote.\n\n' + d.message} : d), signal:controller.signal});
         const body = await response.json().catch(() => ({}));
         return response.ok && body.ok === true ? {ok:true} : {ok:false, statut:response.status, erreur:typeof body.erreur === 'string' ? body.erreur : ''};
       } catch { return {ok:false, statut:0, erreur:''}; }

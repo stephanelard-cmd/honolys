@@ -374,6 +374,26 @@ dialog::backdrop { background: rgba(3, 18, 31, .72); -webkit-backdrop-filter: bl
 .contact-actions .btn[aria-busy="true"] { opacity: .75; cursor: progress; }
 .btn-whatsapp { --btn-bg: #0b6e4f; --btn-ink: #ffffff; }
 .btn-whatsapp:hover { --btn-bg: #08573e; }
+
+/* Contact WhatsApp présent sur chaque page (whatsapp.js) */
+.wa-fixe {
+  position: fixed; z-index: 60;
+  right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px;
+  background: #0b6e4f; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .28), 0 14px 30px -14px rgba(2, 12, 22, .7);
+  transition: transform .3s var(--ease-out), opacity .3s var(--ease-out), visibility .3s;
+}
+.wa-fixe:hover { background: #08573e; }
+.wa-fixe svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wa-fixe.efface { opacity: 0; visibility: hidden; transform: translateY(12px); }
+@media (max-width: 720px) {
+  .wa-fixe { padding: 0 14px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .wa-fixe span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:has(.mobile-cta:not([hidden]):not(.is-away)) .wa-fixe { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .wa-fixe { display: none; } }
 .contact-error { margin: 0; }
 /* Champ piège : hors de l'écran et de l'ordre de tabulation, ignoré par les lecteurs d'écran. */
 .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }

@@ -24,10 +24,11 @@
 <link rel="icon" href="assets/logo/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223">
-<link rel="stylesheet" href="support.css?v=20261223">
-<script src="protection.js?v=20261223" defer></script>
-<script src="support.js?v=20261223" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="support.css?v=20261224">
+<script src="protection.js?v=20261224" defer></script>
+<script src="whatsapp.js?v=20261224" defer></script>
+<script src="support.js?v=20261224" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://honolys.fr/contact.html#webpage","url":"https://honolys.fr/contact.html","name":"Contact et présentation pour les cabinets | HONOLYS","description":"Demandez une présentation de HONOLYS ou posez votre question sur les honoraires, l’OPTAM-ACO, la programmation, l’hospitalisation ou le secrétariat.","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"publisher":{"@id":"https://honolys.fr/#organization"},"copyrightHolder":{"@id":"https://honolys.fr/#organization"},"copyrightYear":2026,"usageInfo":"https://honolys.fr/mentions.html#propriete","breadcrumb":{"@id":"https://honolys.fr/contact.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://honolys.fr/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://honolys.fr/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://honolys.fr/contact.html"}]}]}</script>
 </head>
 <body id="top" class="support-page">
@@ -35,7 +36,7 @@
 <header class="site-header support-header">
   <div class="wrap header-bar">
     <a class="brand" href="./" aria-label="HONOLYS, accueil"><span class="brand-tile"><img src="assets/logo/honolys-logo-128.png" alt="" width="40" height="40"></span><span class="brand-name">HONOLYS</span></a>
-    <nav class="support-nav" aria-label="Navigation principale"><a href="./#modules">Les modules</a><a href="faq.html">FAQ</a><a href="tarifs.html">Tarifs</a><a href="contact.html" aria-current="page">Contact</a><a href="https://app.honolys.fr" target="_blank" rel="noopener">Connexion<span class="visually-hidden"> à l’application, nouvel onglet</span></a></nav>
+    <nav class="support-nav" aria-label="Navigation principale"><a href="./#modules">Modules</a><a href="tarifs.html">Tarifs</a><a href="pilotes.html">Pilotes</a><a href="faq.html">FAQ</a><a href="contact.html" aria-current="page">Contact</a><a href="https://app.honolys.fr" target="_blank" rel="noopener">Connexion<span class="visually-hidden"> à l’application, nouvel onglet</span></a></nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -51,20 +52,26 @@
     <p>Spécialité, nombre de praticiens, outils actuels, ce qui vous prend du temps : quelques lignes suffisent. Nous vous répondons par e-mail.</p>
     <p><span class="contact-email" data-adresse>contact [arobase] honolys.fr</span></p>
     <button class="btn btn-outline" type="button" data-copier-adresse hidden>Copier l’adresse</button>
-    <p class="petit">Vous avez déjà un compte ? <a href="https://app.honolys.fr" target="_blank" rel="noopener">Ouvrir l’application<span class="visually-hidden">, nouvel onglet</span></a>.</p>
+    <div class="contact-wa" id="whatsapp">
+      <h3>Ou sur WhatsApp.</h3>
+      <p class="contact-numero" data-wa-numero>Numéro dans les <a href="mentions.html#editeur">mentions légales</a></p>
+      <a class="btn btn-whatsapp btn-lg" href="mentions.html#editeur" data-wa>Écrire sur WhatsApp</a>
+      <p class="petit">N’y envoyez aucun nom, document ou photo de patient.</p>
+    </div>
+    <p class="petit">Vous êtes praticien pilote et vous avez reçu votre invitation ? <a href="https://app.honolys.fr" target="_blank" rel="noopener">Ouvrir l’application<span class="visually-hidden">, nouvel onglet</span></a>.</p>
     <p class="petit">Pour une question médicale ou un document de soins, contactez directement votre cabinet.</p>
   </div>
   <section class="support-card" aria-labelledby="message-title">
     <h2 id="message-title">Votre message</h2>
     <noscript><p class="support-notice">L’envoi du formulaire nécessite JavaScript. Écrivez-nous à l’adresse contact, arobase, honolys.fr.</p></noscript>
     <form id="support-contact" hidden novalidate data-endpoint="https://app.honolys.fr/api/vitrine/contact" data-w="NzcwMTEyMjc5MzM=">
-      <div class="support-field"><label for="contact-intent">Objet</label><select id="contact-intent" name="intent"><option value="presentation">Demander une présentation</option><option value="tarifs">Comprendre les tarifs</option><option value="question">Poser une question</option><option value="retour">Partager un retour sur le projet</option><option value="donnees">Exercer mes droits sur mes données</option><option value="acces">Signaler un problème d’accès</option></select></div>
+      <div class="support-field"><label for="contact-intent">Objet</label><select id="contact-intent" name="intent"><option value="presentation">Demander une présentation</option><option value="pilote">Devenir praticien pilote</option><option value="tarifs">Comprendre les tarifs</option><option value="question">Poser une question</option><option value="retour">Partager un retour sur le projet</option><option value="donnees">Exercer mes droits sur mes données</option><option value="acces">Signaler un problème d’accès</option></select></div>
       <div class="support-form-row"><div class="support-field"><label for="contact-name">Nom</label><input id="contact-name" name="name" autocomplete="family-name" required maxlength="120"></div><div class="support-field"><label for="contact-email">Adresse e-mail</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254"></div></div>
       <div class="support-form-row"><div class="support-field"><label for="contact-specialty">Spécialité <span>(facultatif)</span></label><input id="contact-specialty" name="specialty" autocomplete="organization-title" maxlength="120"></div><div class="support-field"><label for="contact-phone">Téléphone <span>(facultatif)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div></div>
       <div class="support-field"><label for="contact-place">Ville ou établissement <span>(facultatif)</span></label><input id="contact-place" name="place" autocomplete="organization" maxlength="120"></div>
       <div class="support-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="6" maxlength="3000" required aria-describedby="contact-privacy"></textarea></div>
       <div class="hp-field" aria-hidden="true" hidden><label for="contact-site">Ne pas remplir ce champ</label><input id="contact-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
-      <p class="petit" id="contact-privacy">N’indiquez aucune identité de patient, donnée de santé, coordonnée bancaire ou mot de passe. Votre message est transmis à l’équipe HONOLYS pour vous répondre. Une demande de présentation, de tarifs ou une question est aussi enregistrée pour suivre nos échanges ; vous pouvez vous y opposer à tout moment. <a href="confidentialite.html#courriels">Vos données et vos droits</a></p>
+      <p class="petit" id="contact-privacy">N’indiquez aucune identité de patient, donnée de santé, coordonnée bancaire ou mot de passe. Votre message est transmis à l’équipe HONOLYS pour vous répondre. Une candidature de pilote, une question ou une demande de présentation ou de tarifs est aussi enregistrée pour suivre nos échanges ; vous pouvez vous y opposer à tout moment. <a href="confidentialite.html#courriels">Vos données et vos droits</a></p>
       <div class="support-actions contact-actions"><button class="btn btn-navy btn-lg" type="submit" data-send><span>Envoyer mon message</span></button><button class="btn btn-whatsapp btn-lg" type="button" data-whatsapp-btn hidden><span>Écrire sur WhatsApp</span></button></div>
       <p class="message-sent" id="message-sent" role="status" hidden tabindex="-1"><strong>Votre message est envoyé.</strong> Nous vous répondons à l’adresse <span data-sent-email></span>.</p>
       <p class="message-error" id="message-error" role="alert" hidden></p>
@@ -86,7 +93,9 @@
         <li><a href="honoraires-medicaux.html">Honoraires médicaux</a></li>
         <li><a href="optam-aco.html">Suivi OPTAM-ACO</a></li>
         <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="pilotes.html">Praticiens pilotes</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html#whatsapp" data-wa>WhatsApp</a></li>
         <li><a href="mentions.html">Mentions légales</a></li>
         <li><a href="confidentialite.html">Confidentialité</a></li>
         <li><a href="conditions-contractuelles.html">Conditions contractuelles</a></li>
@@ -96,7 +105,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© 2026 HONOLYS. <a href="mentions.html#propriete">Reproduction et collecte automatisée interdites sans autorisation</a>.</span>
-    <span>Projet en développement. Film et illustrations sur données fictives.</span>
+    <span>Ouverture à partir de janvier 2027. Film et illustrations sur données fictives.</span>
   </div>
 </footer>
 <p class="visually-hidden" id="support-live" aria-live="polite"></p>
