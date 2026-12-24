@@ -90,6 +90,11 @@
 .boite-2 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 14px; background: var(--teal); color: var(--deep); }
 .boite-1 { align-content: center; padding: clamp(26px, 3vw, 44px); border-radius: 20px; min-height: 270px; background: var(--navy); color: #ffffff; }
 .boite-1 p { color: #cfdde6; }
+.boite .prix { margin-top: 20px; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.boite .prix b { display: block; font-size: clamp(42px, 4.2vw, 62px); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin-bottom: 6px; }
+@media (min-width: 901px) { .boite h3 + p { min-height: 4.65em; } .boite .prix { margin-top: 18px; } }
+.boite-1 .prix b { color: #ffffff; }
+.boite-3 > .boite-texte .prix b { color: var(--ink); }
 .boite-texte { padding: clamp(22px, 2.6vw, 40px); }
 .boite-3 > .boite-texte p { color: var(--ink-2); }
 
