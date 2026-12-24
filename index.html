@@ -26,12 +26,13 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="manifest" href="assets/site.webmanifest">
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223">
-<link rel="stylesheet" href="visuels.css?v=20261223">
-<link rel="stylesheet" href="accueil.css?v=20261223">
-<link rel="stylesheet" href="security.css?v=20261223">
-<script src="protection.js?v=20261223" defer></script>
-<script src="app.js?v=20261223" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="visuels.css?v=20261224">
+<link rel="stylesheet" href="accueil.css?v=20261224">
+<link rel="stylesheet" href="security.css?v=20261224">
+<script src="protection.js?v=20261224" defer></script>
+<script src="whatsapp.js?v=20261224" defer></script>
+<script src="app.js?v=20261224" defer></script>
 <script src="security.js?v=20261018-security-reference" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://honolys.fr/#organization","name":"HONOLYS","url":"https://honolys.fr/","logo":"https://honolys.fr/assets/logo/icon-512.png","description":"Logiciel en développement pour médecins spécialistes et chirurgiens de secteur 2 : consultation, bloc, visite, sortie, devis d’honoraires, règlements et suivi OPTAM-ACO.","founder":{"@type":"Person","name":"Stéphane Elard","jobTitle":"Chirurgien urologue"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":"https://honolys.fr/contact.html","availableLanguage":"fr"}},{"@type":"WebSite","@id":"https://honolys.fr/#website","url":"https://honolys.fr/","name":"HONOLYS","inLanguage":"fr-FR","publisher":{"@id":"https://honolys.fr/#organization"}},{"@type":"WebPage","@id":"https://honolys.fr/#webpage","url":"https://honolys.fr/","name":"Logiciel de gestion des honoraires médicaux | OPTAM-ACO – HONOLYS","inLanguage":"fr-FR","isPartOf":{"@id":"https://honolys.fr/#website"},"about":{"@id":"https://honolys.fr/#organization"},"copyrightHolder":{"@id":"https://honolys.fr/#organization"},"copyrightYear":2026,"usageInfo":"https://honolys.fr/mentions.html#propriete"}]}</script>
 </head>
@@ -143,7 +144,7 @@
     </div>
   </nav>
 
-  <p class="wrap accueil-etat">Projet en développement. Déjà inscrit ? <a href="https://app.honolys.fr" target="_blank" rel="noopener">Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a></p>
+  <p class="wrap accueil-etat">HONOLYS n’est pas encore ouvert. Premiers accès à partir de janvier 2027, pour les <a href="pilotes.html">praticiens pilotes</a>.</p>
 </section>
 
 <!-- Le film -->
@@ -176,7 +177,7 @@
   <div class="wrap">
     <div class="tete">
       <h2 id="journee-titre">HONOLYS prend la dictée, vous suit en visite et prépare la sortie.</h2>
-      <p>Trois nouveautés de décembre, dans une journée qui se tient d’un bout à l’autre. Leurs écrans restent masqués ici : ils se découvrent en présentation.</p>
+      <p>Trois fonctions sont arrivées en décembre dans la version en préparation. Leurs écrans restent masqués ici : ils se découvrent en présentation.</p>
     </div>
 
     <ol class="moments" id="moments">
@@ -344,19 +345,22 @@
           <div class="boite boite-1">
             <h3>Honoraires</h3>
             <p>Sécuriser vos devis, vos règlements et votre comptabilité.</p>
+            <p class="prix"><b>99 €</b> TTC par mois</p>
           </div>
           <div class="boite-texte">
             <h3>Programmation</h3>
             <p>Préparer l’intervention avec le patient et suivre vos engagements OPTAM-ACO.</p>
+            <p class="prix"><b>179 €</b> TTC par mois</p>
           </div>
         </div>
         <div class="boite-texte">
           <h3>Dossiers</h3>
           <p>Retrouver l’essentiel médical du patient, de la consultation au suivi.</p>
+          <p class="prix"><b>249 €</b> TTC par mois</p>
         </div>
       </div>
     </div>
-    <p class="modules-suite">La disponibilité de chaque fonction est précisée en présentation. <a href="tarifs.html">Tarifs et modules du secteur 2</a></p>
+    <p class="modules-suite">Par praticien, avec un engagement de 12 mois. Secrétariat compris. <a href="tarifs.html">Tarifs et conditions</a></p>
   </div>
 </section>
 
@@ -407,9 +411,9 @@
       <p class="origine-nom"><b>Dr Stéphane Elard</b>Chirurgien urologue, fondateur de HONOLYS</p>
     </div>
     <div class="invitation">
-      <h3>Le film ne montre pas tout.</h3>
-      <p>HONOLYS se découvre en direct, sur des données fictives, à partir de votre spécialité et de votre organisation. Vous voyez les écrans de près et vous posez toutes vos questions.</p>
-      <a class="btn btn-navy btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
+      <h3>Soyez parmi les premiers.</h3>
+      <p>À partir de janvier 2027, quelques praticiens ouvrent HONOLYS dans leur cabinet, sur invitation. Trois mois gratuits, un contact direct avec l’équipe et moins d’une minute par jour pour nous dire quoi améliorer.</p>
+      <div class="invitation-actions"><a class="btn btn-navy btn-lg" href="pilotes.html">Devenir praticien pilote</a></div>
     </div>
   </div>
 </section>
@@ -430,7 +434,7 @@
       </details>
       <details>
         <summary>Puis-je l’utiliser dès aujourd’hui ?</summary>
-        <p>HONOLYS est en cours de développement. Une présentation vous permet de voir où en est le projet, quelles fonctions sont disponibles et lesquelles arrivent.</p>
+        <p>Pas encore. Les premiers accès ouvrent à partir de janvier 2027, sur invitation, pour des <a href="pilotes.html">praticiens pilotes</a>. D’ici là, une présentation vous montre où en est le projet, sur des données fictives.</p>
       </details>
       <details>
         <summary>Quel module choisir ?</summary>
@@ -454,7 +458,7 @@
       </details>
       <details>
         <summary>Combien coûte HONOLYS ?</summary>
-        <p>Les tarifs sont établis sur demande, selon les modules, le nombre d’utilisateurs et l’accompagnement. La page <a href="tarifs.html">Tarifs</a> détaille les points à préciser. Une présentation n’engage à rien.</p>
+        <p>99 € TTC par mois pour Honoraires, 179 € avec Programmation et 249 € avec Dossiers, par praticien et avec un engagement de 12 mois. Le secrétariat est compris. La page <a href="tarifs.html">Tarifs</a> donne les conditions.</p>
       </details>
     </div>
   </div>
@@ -468,7 +472,7 @@
     <div class="final-actions">
       <a class="btn btn-teal btn-lg" href="contact.html?objet=presentation" data-contact="presentation" aria-haspopup="dialog">Demander une présentation</a>
       <a class="btn btn-ghost btn-lg" href="contact.html?objet=question" data-contact="question" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire</a>
-      <a class="btn btn-ghost btn-lg" href="https://app.honolys.fr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-login"/></svg>Accéder à l’application<span class="visually-hidden">, nouvel onglet</span></a>
+      <a class="btn btn-ghost btn-lg" href="contact.html#whatsapp" data-wa><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
     </div>
     <p class="final-mail">Ou directement : <span data-adresse>contact [arobase] honolys.fr</span> <button class="copy-btn" type="button" data-copier-adresse hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier l’adresse</span></button></p>
   </div>
@@ -490,7 +494,9 @@
         <li><a href="honoraires-medicaux.html">Honoraires médicaux</a></li>
         <li><a href="optam-aco.html">Suivi OPTAM-ACO</a></li>
         <li><a href="tarifs.html">Tarifs</a></li>
+        <li><a href="pilotes.html">Praticiens pilotes</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html#whatsapp" data-wa>WhatsApp</a></li>
         <li><a href="mentions.html">Mentions légales</a></li>
         <li><a href="confidentialite.html">Confidentialité</a></li>
         <li><a href="conditions-contractuelles.html">Conditions contractuelles</a></li>
@@ -500,7 +506,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© 2026 HONOLYS. <a href="mentions.html#propriete">Reproduction et collecte automatisée interdites sans autorisation</a>.</span>
-    <span>Projet en développement. Film et illustrations sur données fictives.</span>
+    <span>Ouverture à partir de janvier 2027. Film et illustrations sur données fictives.</span>
   </div>
 </footer>
 
@@ -524,6 +530,7 @@
       <li><a href="#vision">Le fondateur</a></li>
       <li><a href="#questions">Questions</a></li>
       <li><a href="tarifs.html">Tarifs</a></li>
+      <li><a href="pilotes.html">Praticiens pilotes</a></li>
     </ul>
   </nav>
   <div class="menu-actions">
